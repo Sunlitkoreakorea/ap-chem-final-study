@@ -419,6 +419,45 @@
       parts: [{ type: "num", answer: 1.638e-4, unit: "", tol: 0.03 }],
       solution: R`<p>$\Delta n=2-4=-2$. $K_P=K_c(0.0821T)^{\Delta n}=0.50\,(0.0821\times673)^{-2}=0.50/(55.25)^2=1.6\times10^{-4}$</p>` },
 
+    { id: "p14-21", ch: 14, topic: "14.5 Le Châtelier", src: "concept", srcLabel: "수업 녹음 반영", level: 2,
+      stem: R`<p>$\ce{FeSCN^2+(aq) <=> Fe^3+(aq) + SCN-(aq)}$ (적색 ⇌ 연한 황색 + 무색) 이 평형에 있다. 다음 물질을 소량 녹일 때(부피 변화 무시) 평형 이동 방향은?</p>`,
+      parts: [
+        { label: "(a)", prompt: "NaSCN", type: "mc", options: [RIGHT, LEFT, NONE], answer: 1 },
+        { label: "(b)", prompt: "Fe(NO<sub>3</sub>)<sub>3</sub>", type: "mc", options: [RIGHT, LEFT, NONE], answer: 1 },
+        { label: "(c)", prompt: R`H<sub>2</sub>C<sub>2</sub>O<sub>4</sub> ($\ce{C2O4^2-}$ 가 Fe<sup>3+</sup> 와 결합)`, type: "mc", options: [RIGHT, LEFT, NONE], answer: 0 },
+        { label: "(d)", prompt: R`Fe<sup>3+</sup> 와 앙금을 만드는 $\ce{CO3^2-}$ 를 내놓는 물질`, type: "mc", options: [RIGHT, LEFT, NONE], answer: 0 },
+        { label: "(e)", prompt: "NaNO<sub>3</sub>", type: "mc", options: [RIGHT, LEFT, NONE], answer: 2 }
+      ],
+      solution: R`<p>$K_c=\dfrac{[\ce{Fe^3+}][\ce{SCN-}]}{[\ce{FeSCN^2+}]}$ 의 <b>Q</b> 가 어떻게 바뀌는지 보면 돼요.</p>
+        <p>(a) SCN<sup>−</sup>(생성물) ↑ → $Q&gt;K$ → <b>왼쪽</b>, 더 붉어짐. Na<sup>+</sup> 는 구경꾼.</p>
+        <p>(b) Fe<sup>3+</sup>(생성물) ↑ → $Q&gt;K$ → <b>왼쪽</b>, 더 붉어짐. NO<sub>3</sub><sup>−</sup> 는 구경꾼.</p>
+        <p>(c)(d) Fe<sup>3+</sup> 가 착이온·앙금으로 빠져나감 = 생성물 제거 → $Q&lt;K$ → <b>오른쪽</b>. (c) 는 노란 $\ce{Fe(C2O4)3^3-}$ 때문에 노랗게 변해요.</p>
+        <p>(e) Na<sup>+</sup>, NO<sub>3</sub><sup>−</sup> 둘 다 반응식에 없어 Q 가 그대로 → <b>이동 없음</b>.</p>` },
+
+    { id: "p14-22", ch: 14, topic: "14.5 Le Châtelier", src: "concept", srcLabel: "수업 녹음 반영", level: 2,
+      stem: R`<p>온도를 일정하게 유지한 채 피스톤을 눌러 평형 혼합물의 부피를 갑자기 <b>절반</b>으로 줄였다.</p>`,
+      parts: [
+        { label: "(a)", prompt: R`$\ce{N2O4(g) <=> 2NO2(g)}$: 압축 직후 $Q_c$ 는 $K_c$ 의 몇 배인가?`, type: "num", answer: 2, unit: "배", tol: 0.01, hint: "모든 농도가 2배가 돼요. 분자는 제곱!" },
+        { label: "(b)", prompt: R`(a) 의 반응은 어느 쪽으로 이동하는가?`, type: "mc", options: [RIGHT, LEFT, NONE], answer: 1 },
+        { label: "(c)", prompt: R`$\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$: 압축 직후 $Q_c$ 는 $K_c$ 의 몇 배인가?`, type: "num", answer: 0.25, unit: "배", tol: 0.01 },
+        { label: "(d)", prompt: R`$\ce{H2(g) + I2(g) <=> 2HI(g)}$ 는 어느 쪽으로 이동하는가?`, type: "mc", options: [RIGHT, LEFT, NONE], answer: 2 }
+      ],
+      solution: R`<p>부피를 $1/f$ 로 줄이면 모든 기체 농도가 $f$ 배 → $Q=f^{\,\Delta n}K$ ($\Delta n$ = 기체 생성물 계수 합 − 기체 반응물 계수 합). 여기서 $f=2$.</p>
+        <p>(a) $Q=\dfrac{(2[\ce{NO2}])^2}{2[\ce{N2O4}]}=2K$ ($\Delta n=+1$). (b) $Q&gt;K$ → <b>왼쪽</b>(기체 몰수가 적은 N<sub>2</sub>O<sub>4</sub> 쪽).</p>
+        <p>(c) $Q=\dfrac{(2[\ce{NH3}])^2}{(2[\ce{N2}])(2[\ce{H2}])^3}=\dfrac{4}{16}K=0.25K$ ($\Delta n=-2$) → $Q&lt;K$ → 오른쪽(역시 기체 몰수가 적은 쪽).</p>
+        <p>(d) $\Delta n=0$ → $Q=\dfrac{(2[\ce{HI}])^2}{(2[\ce{H2}])(2[\ce{I2}])}=K$ → <b>이동 없음</b>.</p>` },
+
+    { id: "p14-23", ch: 14, topic: "14.5 Le Châtelier", src: "concept", srcLabel: "수업 녹음 반영", level: 2,
+      stem: R`<p>$\ce{Co(H2O)6^2+(aq)}$ (분홍) $+\,4\ce{Cl-(aq) <=> CoCl4^2-(aq)}$ (파랑) $+\,6\ce{H2O(l)}$ 용액을 핫플레이트로 가열하면 <b>파랗게</b>, 얼음물에 넣으면 <b>분홍색</b>으로 변한다.</p>`,
+      parts: [
+        { label: "(a)", prompt: "이 반응의 정반응(분홍 → 파랑)은?", type: "mc", options: [R`흡열 ($\Delta H&gt;0$)`, R`발열 ($\Delta H&lt;0$)`, "판단할 수 없다"], answer: 0 },
+        { label: "(b)", prompt: R`온도를 높이면 $K_c$ 는?`, type: "mc", options: ["증가한다", "감소한다", "변하지 않는다"], answer: 0 },
+        { label: "(c)", prompt: R`같은 온도에서 $\ce{Cl-}$ 를 더 넣으면 $K_c$ 는?`, type: "mc", options: ["증가한다", "감소한다", "변하지 않는다"], answer: 2 }
+      ],
+      solution: R`<p>(a) 가열(열 추가) → 파란 쪽으로 이동 ⇒ 열을 <b>흡수하는</b> 방향이 파란 쪽 ⇒ 정반응은 <b>흡열</b>. (고온 → 흡열 방향 유리, 저온 → 발열 방향 유리)</p>
+        <p>(b) 흡열 반응은 온도 ↑ → 생성물 쪽 → <b>K 증가</b>.</p>
+        <p>(c) Cl<sup>−</sup> 를 넣으면 평형은 오른쪽(파랑)으로 이동하지만, <b>K 를 바꾸는 건 온도뿐</b> → K 는 그대로.</p>` },
+
     /* ===================== 15 Acids and Bases ===================== */
     { id: "p15-01", ch: 15, topic: "15.1 Brønsted · Lewis", src: "concept", srcLabel: "개념 확인", level: 1,
       stem: R`<p>$\ce{H2PO4-}$ 에 대해 답하시오.</p>`,

@@ -305,6 +305,31 @@ window.CONCEPTS = [
     a: "Compression raises both concentrations, but Qc = [NO2]^2/[N2O4] increases more because [NO2] is [[squared]]. Thus Qc [[>|greater than|larger than]] Kc and the reaction shifts [[left|to the left|toward N2O4]] until Qc = Kc.",
     ko: "압축 시 두 농도 모두 증가하지만 분자의 [NO₂]² 때문에 Q 가 더 커져 Q > K → 왼쪽(N₂O₄)으로 이동." },
 
+  { id: "e26", ch: 14, topic: "14.5 Le Chatelier",
+    q: "In Le Châtelier's principle, what does the word \"stress\" mean?", qk: "르샤틀리에 원리에서 '스트레스'의 뜻 (수업 녹음)",
+    a: "A stress is a change in [[concentration]], [[pressure]], [[volume]], or [[temperature]] that [[removes the system from equilibrium|disturbs the equilibrium|moves the system out of equilibrium]].",
+    ko: "농도·압력·부피·온도의 변화로, 계를 평형 상태에서 벗어나게 하는 것." },
+
+  { id: "e27", ch: 14, topic: "14.5 Le Chatelier",
+    q: "Does Le Châtelier's principle apply to a system that is not at equilibrium? Explain.", qk: "평형이 아닌 계에도 적용되나? (수업 녹음)",
+    a: "No. It applies only to a system [[at equilibrium]]. Such a system can freely run the [[forward]] and [[reverse]] reactions, so after a stress it adjusts them until [[Q = K|Q equals K]] again.",
+    ko: "아니다. 평형 상태에만 적용된다. 평형인 계는 정·역반응을 자유롭게 오가므로 스트레스 후 다시 Q = K 가 되도록 조절한다." },
+
+  { id: "e28", ch: 14, topic: "14.5 Le Chatelier",
+    q: "For FeSCN²⁺(aq) ⇌ Fe³⁺(aq) + SCN⁻(aq), explain why adding NaSCN makes the solution redder.", qk: "NaSCN 을 넣으면 더 빨개지는 이유 (Q 로)",
+    a: "NaSCN dissolves to give Na⁺ (a [[spectator ion|spectator]]) and SCN⁻, which [[increases]] the concentration of a [[product]]. Then [[Q > K|Q is greater than K|Q is larger than K]], so the equilibrium shifts to the [[left]], forming more red [[FeSCN²⁺|FeSCN2+|FeSCN]].",
+    ko: "Na⁺ 는 구경꾼, SCN⁻(생성물)만 늘어 Q > K → 왼쪽 이동 → 붉은 FeSCN²⁺ 증가." },
+
+  { id: "e29", ch: 14, topic: "14.5 Le Chatelier",
+    q: "Why do pressure changes not affect equilibria involving only liquids and solids?", qk: "압력 변화가 고체·액체에 영향 없는 이유 (수업 녹음)",
+    a: "Liquids and solids (condensed phases) are virtually [[incompressible]], so a pressure change does not change their [[concentrations|concentration]]. Only the concentrations of [[gases|gas]] (n/V = P/RT) are greatly affected by pressure.",
+    ko: "액체·고체는 거의 압축되지 않아 농도가 변하지 않는다. 기체 농도(n/V = P/RT)만 압력에 크게 영향을 받는다." },
+
+  { id: "e30", ch: 14, topic: "14.5 Le Chatelier",
+    q: "Using ΔH, distinguish an endothermic reaction from an exothermic reaction, and state which direction a high temperature favors.", qk: "ΔH 로 흡열/발열 구분 + 고온이 유리한 방향 (수업 녹음)",
+    a: "If [[ΔH > 0|delta H > 0|dH > 0|ΔH is positive]] the products have higher enthalpy, so heat is [[absorbed|absorb|takes in|take in]]: the reaction is [[endothermic]]. If ΔH < 0 heat is [[released|release|given off|gives off|give off]]: the reaction is [[exothermic]]. A high temperature favors the [[endothermic direction|endothermic reaction|endothermic]], and a low temperature favors the exothermic direction.",
+    ko: "ΔH > 0 → 생성물 엔탈피가 더 큼 → 열 흡수 = 흡열. ΔH < 0 → 열 방출 = 발열. 고온은 흡열 방향, 저온은 발열 방향이 유리." },
+
   { id: "e24", ch: 14, topic: "14.5 Le Chatelier", sup: true,
     q: "What is the effect of a catalyst on an equilibrium?", qk: "촉매가 평형에 미치는 영향",
     a: "A catalyst [[does not change|has no effect on]] the equilibrium [[position|composition]] or the value of K; it speeds up the forward and reverse reactions [[equally]], so equilibrium is reached [[faster|more quickly]].",
