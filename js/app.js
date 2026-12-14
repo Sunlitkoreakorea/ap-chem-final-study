@@ -40,7 +40,8 @@
   });
 
   /* ============================== tabs / routing ============================== */
-  const TABS = ["study", "memorize", "practice"];
+  const TABS = ["plan", "study", "memorize", "write", "practice"];
+  let exam = null;   // js/exam.js (계획 · 서술·그림)
   let currentTab = null;
   const inited = {};
   function showTab(name) {
@@ -59,7 +60,10 @@
       if (name === "study") initStudy();
       if (name === "memorize") initMemorize();
       if (name === "practice") initPractice();
-    }
+      if (name === "plan") exam.initPlan();
+      if (name === "write") exam.initWrite();
+    } else if (name === "write") exam.showWrite();
+    if (name === "plan") exam.showPlan();   // 진행 막대를 열 때마다 새로 계산
   }
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));
@@ -72,7 +76,7 @@
         return;
       }
     }
-    showTab(store.get("apchem.tab", "study"));
+    showTab(store.get("apchem.tab", "plan"));
   }
   $$(".tab").forEach(b => {
     b.addEventListener("click", () => { location.hash = "#" + b.dataset.tab; });
@@ -478,7 +482,7 @@
   /* ============================== PRACTICE ============================== */
   const PROB_KEY = "apchem.prob.v1";
   let probState = store.get(PROB_KEY, {});
-  const prac = { mode: store.get("apchem.prac.mode", "bank"), ch: "all", src: "all", state: "all", q: "", page: 1, order: null, gen: "all", showOut: false, genProb: null, genStats: store.get("apchem.gen.v1", { ok: 0, tot: 0 }) };
+  const prac = { mode: store.get("apchem.prac.mode", "bank"), ch: "all", src: "all", lv: "all", state: "all", q: "", page: 1, order: null, gen: "all", showOut: false, genProb: null, genStats: store.get("apchem.gen.v1", { ok: 0, tot: 0 }) };
   const PAGE = 8;
   const SRC_LABEL = { book: ["book", "교재"], hw: ["hw", "숙제(HW)"], ap: ["ap", "AP 문제"], concept: ["", "추가 연습"], gen: ["gen", "랜덤"] };
   // 슬라이드(PDF)에 실린 문제를 단원별 쪽수 순서로 먼저, 그 뒤에 보충 문제를 원래 순서대로
@@ -546,6 +550,7 @@
     root.addEventListener("change", e => {
       if (e.target.id === "gSel") { prac.gen = e.target.value; prac.genProb = null; renderPractice(); }
       if (e.target.id === "sSel") { prac.src = e.target.value; prac.page = 1; renderPractice(); }
+      if (e.target.id === "lvSel") { prac.lv = e.target.value; prac.page = 1; renderPractice(); }
       if (e.target.id === "stSel") { prac.state = e.target.value; prac.page = 1; renderPractice(); }
       if (e.target.id === "pShowOut") {
         prac.showOut = e.target.checked; prac.page = 1; prac.genProb = null;
@@ -559,7 +564,8 @@
   function bankList() {
     const q = bankLike() ? normNum(prac.q) : "";
     let list = PROBLEMS.filter(p => (prac.showOut || !isOut(p)) && (prac.ch === "all" || p.ch === +prac.ch) &&
-      (prac.src === "all" || (prac.src === "pdf" ? !!p.pg : p.src === prac.src)) && (!q || normNum(cardNum(p)).includes(q)));
+      (!bankLike() || prac.lv === "all" || (prac.lv === "1" ? p.level === 1 : p.level >= 2)) &&
+      (prac.src === "all" || (prac.src === "pdf" ? !!p.pg : p.src === prac.src)) && (!q || q.split(",").some(x => x && normNum(cardNum(p)).includes(x))));
     if (prac.mode === "wrong") list = list.filter(p => overall(p, getPS(p.id)) === "bad");
     else if (prac.mode === "bank" && prac.state === "todo") list = list.filter(p => overall(p, getPS(p.id)) == null);
     else if (prac.mode === "bank" && prac.state === "bad") list = list.filter(p => overall(p, getPS(p.id)) === "bad");
@@ -576,6 +582,7 @@
       <div class="toolbar"><div class="grp"><span class="lbl">단원</span>${chips.map(([k, l, c]) => `<button type="button" class="chip ${c}" data-p="ch" data-v="${k}" aria-pressed="${prac.ch === k}">${l}</button>`).join("")}</div>`;
     if (bankLike()) {
       html += `<div class="grp"><label class="lbl" for="sSel">출처</label><select id="sSel" class="search" style="flex:none;max-width:none">${[["all", "전체"], ["pdf", "PDF 문제 (원래 번호)"], ["book", "교재"], ["hw", "숙제(HW)"], ["ap", "AP 문제"], ["concept", "추가 연습"]].map(([k, l]) => `<option value="${k}"${prac.src === k ? " selected" : ""}>${l}</option>`).join("")}</select></div>
+        <div class="grp"><label class="lbl" for="lvSel">난이도</label><select id="lvSel" class="search" style="flex:none;max-width:none">${[["all", "전체"], ["1", "●○○"], ["2", "●●○ 이상"]].map(([k, l]) => `<option value="${k}"${prac.lv === k ? " selected" : ""}>${l}</option>`).join("")}</select></div>
         <div class="grp"><label class="lbl" for="pNum">번호</label><input id="pNum" class="search numsearch" type="search" inputmode="text" autocomplete="off" spellcheck="false" placeholder="예: 13.16 · Ex 14.9 · AP 6" value="${esc(prac.q)}"></div>
         ${prac.mode === "bank" ? `<div class="grp"><label class="lbl" for="stSel">상태</label><select id="stSel" class="search" style="flex:none;max-width:none">${[["all", "전체"], ["todo", "안 푼 문제"], ["bad", "틀린 문제"], ["ok", "푼 문제"]].map(([k, l]) => `<option value="${k}"${prac.state === k ? " selected" : ""}>${l}</option>`).join("")}</select></div>
         <span class="spacer"></span><button type="button" class="btn" data-p="${prac.order ? "unshuffle" : "shuffle"}">${prac.order ? "순서대로" : "섞기"}</button>` : ""}`;
@@ -653,7 +660,7 @@
       else if (a === "try") {
         // 해설 → 같은 번호의 문제를 은행에서 바로 풀어 보기
         prac.mode = "bank"; store.set("apchem.prac.mode", prac.mode);
-        prac.q = t.dataset.num || ""; prac.src = "all"; prac.ch = "all"; prac.state = "all"; prac.page = 1;
+        prac.q = t.dataset.num || ""; prac.src = "all"; prac.lv = "all"; prac.ch = "all"; prac.state = "all"; prac.page = 1;
         if (t.dataset.out === "1") prac.showOut = true;
         renderPractice(); $("#pControls").scrollIntoView({ block: "start" });
       }
@@ -828,6 +835,28 @@
       afterAnswer(card, p, ps, persist);
     }
   }
+
+  /* ============================== 계획 · 서술·그림 연결 ============================== */
+  exam = window.initExam({
+    $, $$, esc, store, renderMath, shuffle, isOut, fmtVal, answerHTML, setStatus,
+    memState: id => memStatus[id],
+    probResult: p => probState[p.id] ? overall(p, probState[p.id]) : null,
+    markProblem(id, r) {
+      const p = PROBLEMS.find(x => x.id === id);
+      probState[id] = { parts: p.parts.map(() => ({ r, miss: r === "ok" ? 0 : 1 })), seen: true };
+      savePS(); if (inited.practice) renderPractice();
+    },
+    openMem(o) {
+      Object.assign(mem, { ch: o.ch, mode: o.mode, status: o.status, idx: 0 }); resetCard();
+      if (inited.memorize) renderMem();
+      location.hash = "#memorize";
+    },
+    openPrac(o) {
+      Object.assign(prac, { mode: o.mode, ch: o.ch, lv: o.lv, q: o.q, src: "all", state: "all", page: 1, genProb: null });
+      if (inited.practice) renderPractice();
+      location.hash = "#practice";
+    }
+  });
 
   /* ============================== boot ============================== */
   route();
