@@ -568,3 +568,10 @@ html:not([data-ko="on"]) :is(#memorizeApp, #writeApp, .callout.def) :is(.ko, .ko
 .callout.def .ko { color: var(--muted); font-size: .92em; }
 
 .dc-tip { display: block; margin: 0 0 10px; font-size: .92rem; }
+
+/* ---------- KEY TERMS (PPT 영영 정의) ---------- */
+.callout.terms ul { margin: 6px 0 0; padding-left: 1.2em; }
+.callout.terms li { margin: 6px 0; line-height: 1.6; }
+.callout.terms li.hl > b { background: linear-gradient(transparent 15%, #ffe066 15%, #ffe066 90%, transparent 90%); color: #1a1a1a; padding: 0 2px; }
+.callout.terms .pg { font-size: .75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; white-space: nowrap; }
+.callout.terms .hl-key { font-weight: 600; letter-spacing: 0; margin-left: 8px; background: #ffe066; color: #1a1a1a; padding: 0 5px; border-radius: 4px; font-size: .72rem; }
