@@ -553,3 +553,9 @@ code { font-family: var(--mono); background: var(--surface-2); padding: 1px 6px;
 .fig .f13 { fill: var(--c13); } .fig .f14 { fill: var(--c14); } .fig .f15 { fill: var(--c15); } .fig .fr { fill: var(--red); }
 .fig .bx { fill: none; stroke: var(--text); stroke-width: 1.5; }
 @media (max-width: 520px) { .tab { flex-direction: column; gap: 2px; font-size: .76rem; padding: 8px 2px; white-space: nowrap; } .score-banner.running { top: 118px; } }
+
+.pred ol { margin: 10px 0 0; padding-left: 1.6em; }
+.pred li { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.pred li > div { display: inline-flex; flex-direction: column; width: calc(100% - 70px); vertical-align: middle; }
+.pred li .muted { font-size: .86rem; }
+.pred li .btn.go { float: right; margin-top: 4px; }

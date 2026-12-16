@@ -204,6 +204,21 @@ window.initExam = function (A) {
   }
 
   /* ============================== 시험 계획 ============================== */
+  /* 필기 PDF와 수업 녹음에서 뽑은 출제 예상. 선생님이 직접 말하거나 적은 근거만 썼다. */
+  const PRED = [
+    ["아레니우스: Eₐ·T가 k를 어떻게 바꾸나, ln k–1/T 그래프", "2년 전 기출, 오답률 80 %. “top 5 식”이라고 함", ["write", 13]],
+    ["K = k_f/k_r 유도, 2단계 메커니즘의 K = K′K″", "2년 전 기출, 오답률 70 %. “단일 유형으로 낼 수 있는 최고 유형”", ["write", 14]],
+    ["14.25 Br₂ 해리 ICE 계산", "2년 전에 변형해서 출제", ["prac", 14, "all", "14.25"]],
+    ["메커니즘이 속도 법칙과 맞는지 고르고 이유 쓰기", "기출. 반 이상 틀림. AP 1 (d) “Explain your choice”", ["write", 13]],
+    ["초기 속도 표 → 차수, k(단위), rate", "“13단원에서 전형적인 형태”", ["prac", 13, "all", "Ex 13.3, 13.13"]],
+    ["0차 반응: [A]–t 직선, t½ = [A]₀/2k, 변수 6개 중 1개 구하기", "1·2차는 제외, 0차만 유도. “2차 문제를 0차로 바꾸면?”", ["write", 13]],
+    ["Q와 K로 방향 예측, Kc를 주고 Kp 묻기, K 변형(1/K, √K)", "“모든 AP 시험에 항상 출제” · “어렵게 내면 어렵게 가능”", ["write", 14]],
+    ["르샤틀리에: 농도·압력·온도, 온도만 K를 바꿈", "정의 형광펜 · 피스톤 그림, Fe(SCN)²⁺와 코발트 색 변화", ["write", 14]],
+    ["약산·약염기 ICE와 5 % 규칙 (15.44, 15.56)", "“주요 유형” · Ka는 “안 낼 수가 없는 영역”", ["prac", 15, "all", "15.44, 15.56, 15.65"]],
+    ["다양성자산: Ex 15.11 모든 화학종 (OH⁻ 포함)", "“나와용” · “예시에서 크게 달라지지 않게 낼 것”", ["prac", 15, "all", "Ex 15.11, Practice Exercise (Ex 15.11"]],
+    ["브뢴스테드·루이스 정의와 그 한계 (물, BF₃ + NH₃)", "아레니우스로 설명 불가 → 브뢴스테드, H⁺ 이동 없음 → 루이스", ["write", 15]],
+    ["정의는 교과서 영어 문장 그대로", "“신맛이 강하다”가 아니라 “ionize completely in water”처럼 과학적으로", ["mem", "all", "write"]]
+  ];
   // go: [이동할 곳, 단원, 옵션]
   const PLAN = [
     { d: "2026-12-16", t: "수요일", s: "19:00 시작 · 개념 1회독과 암기 1회차, 0~1시 사이 잠자기", items: [
@@ -211,13 +226,13 @@ window.initExam = function (A) {
         tm, h: `${c}단원 ${CHN[c]} 1회독`, ch: c, tasks: [
           [`학습 탭 읽으며 학습지(${pg}) 개념 빈칸 채우기`, ["study", c]],
           [`개념 카드 빈칸 모드 ${n}개`, ["mem", c, "cloze"]],
-          ["서술·그림 모범 그림 7개 훑어보기 (시간이 밀리면 건너뛰기)", ["write", c]]] })),
+          ["서술·그림 모범 그림 훑어보기 (시간이 밀리면 건너뛰기)", ["write", c]]] })),
       { tm: "23:30–00:10", h: "암기 1회차", tasks: [["플래시카드로 80개 전부, 모르면 ‘헷갈려요’", ["mem", "all", "flash"]]] },
       { tm: "00:10–00:30", h: "자기 전", tasks: [["‘헷갈려요’ 카드만 한 번 더 보고 바로 자기", ["mem", "all", "flash", "unsure"]]] }
     ] },
     { d: "2026-12-17", t: "목요일", s: "08:30 기상 · 쓰고 그리고 계산하고, 시험처럼 풀어 보는 날", items: [
       { tm: "09:00–10:00", h: "암기 2회차", tasks: [["‘헷갈려요’ 카드를 쓰기 연습으로 영어로 직접 쓰기", ["mem", "all", "write", "unsure"]]] },
-      { tm: "10:10–12:10", h: "서술·그림 13·14단원", tasks: [["13단원 7문제를 종이에 쓰고 채점 포인트 확인", ["write", 13]], ["14단원 7문제 (14.3 유도는 2년 전 기출)", ["write", 14]]] },
+      { tm: "10:10–12:10", h: "서술·그림 13·14단원", tasks: [["13단원 8문제를 종이에 쓰고 채점 포인트 확인", ["write", 13]], ["14단원 11문제 (14.3 유도는 2년 전 기출)", ["write", 14]]] },
       { tm: "13:10–14:10", h: "서술·그림 15단원", ch: 15, tasks: [["15단원 7문제", ["write", 15]]] },
       { tm: "14:20–15:20", h: "13단원 계산", ch: 13, tasks: [["오답률 80 %였던 아레니우스부터", ["study", "s13-4"]], ["난이도 ●●○ 이상 모두 풀기", ["prac", 13, "2"]]] },
       { tm: "15:20–16:20", h: "14단원 계산", ch: 14, tasks: [["2년 전 변형 출제된 14.25 해리부터", ["prac", 14, "all", "14.25"]], ["난이도 ●●○ 이상 모두 풀기", ["prac", 14, "2"]]] },
@@ -251,6 +266,9 @@ window.initExam = function (A) {
       <div class="scope-grid">${CH.map(c => `<div class="card scope-card c${c}"><h3><span>${c}</span> ${CHN[c]}</h3>
         ${progress(c).map(([l, n, t, g]) => `<button type="button" class="pbar" ${goAttr(g)}><span>${l}</span><span class="progress"><i style="width:${n / t * 100}%;background:var(--c${c})"></i></span><span>${n}/${t}</span></button>`).join("")}</div>`).join("")}</div>
       <p class="legend">개념은 ‘알아요’, 그림·서술은 ‘안 보고 썼어요’, 문제는 모두 맞힌 것만 세요. 막대를 누르면 남은 것으로 가요.</p>
+      <section class="day pred"><header><h2>출제 예상</h2><p>필기 PDF와 수업 녹음에서 선생님이 직접 강조한 것만 골랐어요. 위에서부터 중요해요.</p></header>
+        <ol>${PRED.map(([h, why, g]) => `<li><div><b>${h}</b><span class="muted">${why}</span></div><button type="button" class="btn go" ${goAttr(g)}>열기</button></li>`).join("")}</ol>
+        <p class="legend">시험 형식(문항 수, 영어로 답하는지)은 녹음에 없었어요. 기본값은 교과서 영어 문장 그대로 외우기예요. 계산기는 학교가 주고, 로그 설명은 시험지 부록에 있어요. K<sub>w</sub> = 1.0×10⁻¹⁴는 안 줄 수 있으니 외우고, 답에는 단위를 꼭 쓰세요.</p></section>
       ${PLAN.map((day, di) => {
         const all = day.items.flatMap((it, i) => it.tasks.map((_, j) => tid(di, i, j))), n = all.filter(x => done[x]).length;
         return `<section class="day${day.d === td ? " now" : ""}"><header><h2>${+day.d.slice(5, 7)}/${+day.d.slice(8)} ${day.t}${day.d === td ? ' <span class="badge ap">오늘</span>' : ""}</h2><p>${day.s}</p><span class="muted" data-day="${di}">${n} / ${all.length}</span></header>

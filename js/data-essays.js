@@ -54,6 +54,13 @@
       en: "The slow step determines the rate, so rate = k₂[NOBr₂][NO]. NOBr₂ is an intermediate, so it must be replaced. In the fast equilibrium the forward and reverse rates are equal: k₁[NO][Br₂] = k₋₁[NOBr₂]. Substituting gives rate = (k₁k₂/k₋₁)[NO]²[Br₂] = k[NO]²[Br₂]. The elementary steps must add up to the overall balanced equation, and the rate-determining step must predict the same rate law as the one found by experiment.",
       ko: "두 조건을 만족해도 메커니즘이 증명된 것은 아니다. 실험과 모순되지 않는다는 뜻이다." },
 
+    { id: "w13-8", ch: 13, sec: "13.5", kind: "write", t: "속도 법칙에 맞는 메커니즘 고르기", hot: "필기 p.47 AP 1 (d): Explain your choice",
+      q: R`For $\ce{2NO(g) + Br2(g) -> 2NOBr(g)}$, rate $=k[\ce{NO}]^2[\ce{Br2}]$. Which mechanism is consistent with this rate law? Explain your choice. (I) $\ce{NO + NO <=> N2O2}$ (fast), $\ce{N2O2 + Br2 -> 2NOBr}$ (slow) · (II) $\ce{Br2 -> Br + Br}$ (slow), $\ce{2(NO + Br -> NOBr)}$ (fast)`,
+      qk: "실험 속도 법칙이 rate = k[NO]²[Br₂]일 때 두 메커니즘 중 맞는 것을 고르고 이유를 쓰시오.",
+      rub: ["답: 메커니즘 I", "두 메커니즘 모두 단계를 더하면 전체 반응식이 된다", R`I의 느린 단계: $\text{rate}=k_2[\ce{N2O2}][\ce{Br2}]$`, R`빠른 평형에서 $[\ce{N2O2}]=K[\ce{NO}]^2$ → $\text{rate}=k_2K[\ce{NO}]^2[\ce{Br2}]$, 실험과 일치`, R`II의 느린 단계는 $\text{rate}=k[\ce{Br2}]$ → NO에 0차라서 실험과 맞지 않음`, "중간체 N₂O₂는 속도 법칙에 남기지 않는다"],
+      en: "Mechanism I is consistent. Both mechanisms add up to the overall equation, so the rate law decides. In mechanism I the slow step gives rate = k₂[N₂O₂][Br₂]. N₂O₂ is an intermediate formed in a fast equilibrium, so [N₂O₂] = K[NO]², and rate = k₂K[NO]²[Br₂], which matches the experimental rate law. In mechanism II the slow step is Br₂ → 2Br, so rate = k[Br₂]. This predicts zero order in NO, which does not match.",
+      ko: "AP 1의 (a)~(c)는 문제 풀이 탭에 있다. 이 문제는 (d)를 서술로 쓰는 연습이다." },
+
     /* ===== 14 ===== */
     { id: "w14-1", ch: 14, sec: "14.1", kind: "draw", fig: "dynamicEq", t: "동적 평형 그래프 2개",
       q: R`Starting with only $\ce{N2O4}$, sketch concentration versus time and rate versus time for $\ce{N2O4(g) <=> 2NO2(g)}$. Explain why equilibrium is called dynamic.`,
@@ -97,6 +104,32 @@
       rub: ["원리: 평형에 외부 자극 → 자극을 일부 상쇄하는 방향으로 조정", "도표에서 생성물이 더 높다 (ΔH > 0)", "열을 반응물처럼 쓴다: heat + N₂O₄ ⇌ 2NO₂", "가열 → 흡열 방향(오른쪽), K 증가", "농도·압력 변화는 Q만 바꾼다", "온도는 k_f와 k_r을 다른 비율로 바꾸므로 K = k_f/k_r이 변한다"],
       en: "If an external stress is applied to a system at equilibrium, the system adjusts in such a way that the stress is partially offset as it tries to re-establish equilibrium. Heating favors the endothermic direction, so more NO₂ forms and K increases. Changes in concentration, pressure or volume change Q but not K, and the system returns to the same K. Temperature changes k_f and k_r by different factors, so their ratio K changes.",
       ko: "발열 반응이면 반대다. 가열하면 왼쪽으로 이동하고 K가 작아진다." },
+
+    { id: "w14-8", ch: 14, sec: "14.3", kind: "write", t: "2단계 메커니즘에서 K = K′K″", hot: "필기 p.73: “이 유형의 문제를 잘 풀기”",
+      q: R`$\ce{A + 2B <=> AB2}$ occurs via a two-step mechanism: $\ce{A + B <=> AB}$ ($K'$) and $\ce{AB + B <=> AB2}$ ($K''$), each elementary. Show that $K_c=K'K''$ and explain the rule this illustrates.`,
+      qk: "2단계로 일어나는 반응에서 전체 K가 두 단계 K의 곱임을 보이고, 어떤 규칙인지 쓰시오.",
+      rub: [R`각 단계는 elementary라서 $K'=\dfrac{k_1}{k_{-1}}=\dfrac{[\ce{AB}]}{[\ce{A}][\ce{B}]}$, $K''=\dfrac{k_2}{k_{-2}}=\dfrac{[\ce{AB2}]}{[\ce{AB}][\ce{B}]}$`, R`곱하면 중간체 $[\ce{AB}]$가 약분된다`, R`$K'K''=\dfrac{[\ce{AB2}]}{[\ce{A}][\ce{B}]^2}=K_c$`, "두 단계를 더해 전체 반응식이 된다", "규칙: 반응식을 더하면 K는 곱한다"],
+      en: "Each step is elementary and at equilibrium, so K′ = k₁/k₋₁ = [AB]/([A][B]) and K″ = k₂/k₋₂ = [AB₂]/([AB][B]). Multiplying the two expressions cancels the intermediate AB and gives K′K″ = [AB₂]/([A][B]²), which is the Kc of the overall reaction. This shows that if a reaction can be expressed as the sum of two or more reactions, its equilibrium constant is the product of the equilibrium constants of the individual reactions.",
+      ko: "반대로 반응식을 뒤집으면 1/K, 계수를 n배 하면 Kⁿ이다. p.69 필기의 예시 “NO₂ ⇌ ½N₂O₄의 K”도 같이 연습한다." },
+    { id: "w14-9", ch: 14, sec: "14.5", kind: "write", t: "코발트 착이온의 색과 온도", hot: "필기 p.90: Figure 14.11에 exo/endo 화살표",
+      q: R`For the equilibrium $$\ce{Co(H2O)6^2+ (pink) + 4Cl- <=> CoCl4^2- (blue) + 6H2O}$$ heating turns the solution blue and cooling turns it pink. Decide whether the forward reaction is endothermic or exothermic and explain what happens to K.`,
+      qk: "가열하면 파랗게, 냉각하면 분홍색이 되는 코발트 평형에서 정반응이 흡열인지 발열인지 판단하고 K의 변화를 설명하시오.",
+      rub: ["가열하면 흡열 방향으로 이동한다", "가열 → 파란 CoCl₄²⁻ 증가 → 정반응이 흡열 (ΔH > 0)", "열을 반응물처럼 쓴다: heat + Co(H₂O)₆²⁺ + 4Cl⁻ ⇌ CoCl₄²⁻ + 6H₂O", "가열하면 K 증가, 냉각하면 K 감소", "농도·압력과 달리 온도는 K 값을 바꾼다"],
+      en: "Raising the temperature favors the endothermic direction. Heating produces more blue CoCl₄²⁻, so the forward reaction is endothermic (ΔH > 0), and heat can be treated as a reactant. Heating increases K, so the equilibrium mixture contains more CoCl₄²⁻; cooling decreases K and favors the pink Co(H₂O)₆²⁺. Unlike changes in concentration or pressure, a change in temperature changes the value of K.",
+      ko: "교재에는 반대 방향(CoCl₄²⁻가 왼쪽)으로 쓰기도 한다. 그때는 정반응이 발열이다. 방향을 바꿔도 ‘가열 → 파랑’은 같다." },
+
+    { id: "w14-10", ch: 14, sec: "14.1", kind: "write", t: "Kc와 Kp가 다른 이유", hot: "수업: Kc를 주고 Kp를 묻는 유형",
+      q: R`For $\ce{N2O4(g) <=> 2NO2(g)}$, explain why $K_c$ and $K_P$ generally have different values, derive the relation between them, and state when they are equal. What does a negative $\Delta n$ mean?`,
+      qk: "Kc와 Kp가 보통 다른 이유를 설명하고 관계식을 유도한 뒤, 둘이 같아지는 조건과 Δn이 음수인 뜻을 쓰시오.",
+      rub: ["Kc는 몰농도(M), Kp는 부분 압력(atm)으로 쓴다", R`$PV=nRT$에서 $P=\dfrac nV RT=MRT$`, R`대입하면 $K_P=K_c(0.0821T)^{\Delta n}$`, "Δn = 기체 생성물 몰수 − 기체 반응물 몰수 (이 반응은 2 − 1 = 1)", "Δn = 0일 때만 Kp = Kc", "Δn < 0: 생성물 쪽 기체 몰수가 더 적다", "T는 켈빈(°C + 273)"],
+      en: "Kc is written with molar concentrations, while KP is written with the partial pressures of the gases in atm. From PV = nRT, each partial pressure equals (n/V)RT, that is, the molarity times RT. Substituting into KP gives KP = Kc(0.0821T)^Δn, where Δn is the moles of gaseous products minus the moles of gaseous reactants. For N₂O₄ ⇌ 2NO₂, Δn = 1, so KP = Kc(0.0821T). The two are equal only when Δn = 0. A negative Δn means the products contain fewer moles of gas than the reactants.",
+      ko: "슬라이드 필기: P = (n/V)RT = MRT, M은 molarity. 고체·액체는 Δn에 넣지 않는다." },
+    { id: "w14-11", ch: 14, sec: "14.1", kind: "write", t: "K의 크기로 평형 혼합물 예측", hot: "수업: “종합적인 사고” · 필기 p.53 “K>1이면 확 갈색”",
+      q: R`$\ce{N2O4(g)}$ is colorless and $\ce{NO2(g)}$ is dark brown. Explain what the magnitude of K for $\ce{N2O4 <=> 2NO2}$ tells you about the color of the equilibrium mixture, and why the same K is reached from any starting mixture.`,
+      qk: "무색 N₂O₄와 갈색 NO₂의 평형에서 K의 크기로 혼합물의 색을 예측하고, 어떤 처음 상태에서 시작해도 같은 K에 도달하는 이유를 쓰시오.",
+      rub: ["K ≫ 1이면 평형이 오른쪽 → 생성물(NO₂)이 많다", "그러면 진한 갈색", "K ≪ 1이면 왼쪽 → 반응물(N₂O₄)이 많아 색이 옅다", "K는 온도가 같으면 처음 농도와 상관없이 일정", "평형은 정반응과 역반응 양쪽에서 모두 도달할 수 있다"],
+      en: "If K is much greater than 1, the equilibrium lies to the right and favors the products, so the mixture contains mostly NO₂ and looks dark brown. If K is much smaller than 1, the equilibrium lies to the left and favors the reactants, so the mixture contains mostly N₂O₄ and is nearly colorless. At a given temperature K is constant regardless of the initial concentrations, so whether we start from N₂O₄, from NO₂ or from a mixture, the system reaches a mixture with the same value of K.",
+      ko: "선생님이 대학식 서술이라고 하면서도 중요하다고 한 사고방식이다. 처음 농도에 따라 평형 농도는 달라도 K는 같다." },
 
     /* ===== 15 ===== */
     { id: "w15-1", ch: 15, sec: "15.1", kind: "draw", fig: "conjugate", t: "브뢴스테드 산·염기와 짝쌍", hot: "필기 p.99: 아레니우스로 안 되는 것을 설명",
