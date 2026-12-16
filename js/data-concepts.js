@@ -1,7 +1,7 @@
 /*
  * 개념 암기 데이터
  *  - q  : 영어 질문 (선생님이 낼 법한 형태)     - qk : 한국어 힌트
- *  - a  : 영어 모범답안. 핵심어는 [[용어|대체표현1|대체표현2]] 로 표시
+ *  - a  : 영어 모범답안. 핵심어는 [[term|alt1|alt2]] 로 표시 (영어만 인정)
  *         (첫 번째가 화면에 보이는 형태, 나머지는 쓰기 채점에서 인정하는 동의어)
  *  - ko : 한국어 설명
  *  - x  : true 이면 슬라이드에 빨간 X 표시된(범위 제외로 보이는) 항목
@@ -11,7 +11,7 @@ window.CONCEPTS = [
   /* ===================== 13 Chemical Kinetics ===================== */
   { id: "k01", ch: 13, topic: "13.1 Reaction rate",
     q: "Define reaction rate and give its common unit.", qk: "반응 속도의 정의와 단위",
-    a: "The [[reaction rate]] is the change in [[concentration|molarity|농도]] of a reactant or product per unit [[time|시간]]. Its common unit is [[M/s|mol/(L·s)|M s-1|mol L-1 s-1]].",
+    a: "The [[reaction rate]] is the change in [[concentration|molarity]] of a reactant or product per unit [[time]]. Its common unit is [[M/s|mol/(L·s)|M s-1|mol L-1 s-1]].",
     ko: "단위 시간당 반응물 또는 생성물의 농도 변화. 단위는 M/s." },
 
   { id: "k02", ch: 13, topic: "13.1 Reaction rate",
@@ -21,27 +21,27 @@ window.CONCEPTS = [
 
   { id: "k03", ch: 13, topic: "13.1 Reaction rate",
     q: "Distinguish between the average rate and the instantaneous rate of a reaction.", qk: "평균 속도 vs 순간 속도",
-    a: "The [[average rate]] is the change in concentration over a [[finite|measurable|given]] time interval (the slope of a line joining two points), while the [[instantaneous rate]] is the rate at one specific moment, given by the slope of the [[tangent|접선]] to the concentration–time curve.",
+    a: "The [[average rate]] is the change in concentration over a [[finite|measurable|given]] time interval (the slope of a line joining two points), while the [[instantaneous rate]] is the rate at one specific moment, given by the slope of the [[tangent]] to the concentration–time curve.",
     ko: "평균 속도 = 일정 시간 구간의 평균(두 점을 잇는 기울기). 순간 속도 = 한 시점의 속도 = 접선의 기울기." },
 
   { id: "k04", ch: 13, topic: "13.1 Reaction rate",
     q: "What is the initial rate, and why is it used to determine a rate law?", qk: "초기 속도란? 왜 속도 법칙을 구할 때 쓰나?",
-    a: "The [[initial rate]] is the instantaneous rate at [[t = 0|time zero|the start|처음]], when only [[reactants]] are present at known concentrations. Therefore [[products]] and the [[reverse reaction]] do not complicate the measurement.",
+    a: "The [[initial rate]] is the instantaneous rate at [[t = 0|time zero|the start]], when only [[reactants]] are present at known concentrations. Therefore [[products]] and the [[reverse reaction]] do not complicate the measurement.",
     ko: "t = 0 에서의 순간 속도. 생성물이 거의 없어 역반응의 영향이 없고 농도를 정확히 알기 때문." },
 
   { id: "k05", ch: 13, topic: "13.1 Reaction rate",
     q: "For aA + bB → cC + dD, how are the rates of change of the species related to the reaction rate?", qk: "계수가 다른 물질들의 속도 관계",
-    a: "rate = −(1/a)Δ[A]/Δt = −(1/b)Δ[B]/Δt = (1/c)Δ[C]/Δt = (1/d)Δ[D]/Δt. Each rate of change is [[divided|divide]] by the species' [[stoichiometric coefficient|coefficient|계수]].",
+    a: "rate = −(1/a)Δ[A]/Δt = −(1/b)Δ[B]/Δt = (1/c)Δ[C]/Δt = (1/d)Δ[D]/Δt. Each rate of change is [[divided|divide]] by the species' [[stoichiometric coefficient|coefficient]].",
     ko: "각 물질의 농도 변화율을 자기 계수로 나눠서 하나의 반응 속도로 통일한다." },
 
   { id: "k06", ch: 13, topic: "13.2 Rate law",
     q: "Define rate law.", qk: "속도 법칙(rate law)이란?",
-    a: "A [[rate law]] expresses the reaction rate in terms of the [[rate constant]] and the [[concentrations]] of the reactants raised to some [[powers|exponents]], e.g. rate = k[A]^x[B]^y. The exponents are determined [[experimentally|by experiment|실험]].",
+    a: "A [[rate law]] expresses the reaction rate in terms of the [[rate constant]] and the [[concentrations]] of the reactants raised to some [[powers|exponents]], e.g. rate = k[A]^x[B]^y. The exponents are determined [[experimentally|by experiment]].",
     ko: "속도를 rate constant 와 반응물 농도의 거듭제곱으로 나타낸 식. 지수는 실험으로 결정." },
 
   { id: "k07", ch: 13, topic: "13.2 Rate law",
     q: "What is the rate constant, and what does it depend on?", qk: "rate constant k 란? 무엇에 의존하나?",
-    a: "The [[rate constant]] k is the [[proportionality constant|constant of proportionality]] between the rate and the reactant concentrations. It is [[independent of|not affected by|does not depend on]] concentration but depends on [[temperature|온도]], and its [[units]] depend on the overall order.",
+    a: "The [[rate constant]] (k) is a [[constant of proportionality|proportionality constant]] between the reaction rate and the [[concentration]] of reactant. k is [[not affected by|independent of|does not depend on]] the concentration; it depends on [[temperature]], and its [[units]] depend on the overall order.",
     ko: "속도와 농도를 이어주는 비례상수. 농도와 무관, 온도에 의존. 단위는 전체 차수에 따라 달라진다." },
 
   { id: "k08", ch: 13, topic: "13.2 Rate law",
@@ -81,7 +81,7 @@ window.CONCEPTS = [
 
   { id: "k15", ch: 13, topic: "13.3 Integrated rate laws",
     q: "Write the integrated rate law for a zero-order reaction and describe its linear plot.", qk: "0차 반응의 적분 속도식",
-    a: "[A]t = −kt + [A]0. A plot of [[concentration|농도]] (not its logarithm or reciprocal) versus [[time]] is a straight line with a [[negative|−k|minus]] slope. The rate is [[constant|independent of concentration|does not depend on concentration]].",
+    a: "[A]t = −kt + [A]0. A plot of [[concentration]] (not its logarithm or reciprocal) versus [[time]] is a straight line with a [[negative|−k|minus]] slope. The rate is [[constant|independent of concentration|does not depend on concentration]].",
     ko: "[A] 대 t 가 직선, 기울기 = −k. 속도는 농도와 무관한 상수." },
 
   { id: "k16", ch: 13, out: "1·2차 반응", topic: "13.3 Integrated rate laws",
@@ -136,7 +136,7 @@ window.CONCEPTS = [
 
   { id: "k26", ch: 13, topic: "13.5 Mechanisms",
     q: "What is an elementary step?", qk: "elementary step",
-    a: "An [[elementary step]] is a [[single|simple]] molecular-level reaction that makes up one step of a mechanism. Its rate law can be written directly from its [[coefficients|stoichiometry|molecularity]].",
+    a: "[[Elementary steps]] (elementary reactions) are a series of [[simple reactions]] that represent the progress of the overall reaction at the [[molecular level]]. The rate law of an elementary step can be written directly from its [[coefficients|stoichiometry|molecularity]].",
     ko: "메커니즘을 이루는 단일 분자 수준의 반응. 계수가 곧 차수." },
 
   { id: "k27", ch: 13, topic: "13.5 Mechanisms",
@@ -151,7 +151,7 @@ window.CONCEPTS = [
 
   { id: "k29", ch: 13, topic: "13.5 Mechanisms",
     q: "What is the rate-determining step?", qk: "속도 결정 단계",
-    a: "The [[rate-determining step]] is the [[slowest]] step in the mechanism. It [[limits|controls|determines]] the overall reaction rate, like the narrowest stretch of a road limits traffic.",
+    a: "The [[rate-determining step]] is the [[slowest]] step in the sequence of steps leading to [[product formation]]. It [[limits|controls|determines]] the overall reaction rate.",
     ko: "가장 느린 단계. 전체 반응 속도를 좌우한다." },
 
   { id: "k30", ch: 13, topic: "13.5 Mechanisms",
@@ -222,7 +222,7 @@ window.CONCEPTS = [
 
   { id: "e07", ch: 14, topic: "14.1 Equilibrium",
     q: "What is a homogeneous equilibrium?", qk: "균일 평형",
-    a: "A [[homogeneous equilibrium]] is one in which all the reacting species are in the [[same phase|one phase]].",
+    a: "A [[homogeneous equilibrium]] applies to reactions in which [[all reacting species]] are in the [[same phase|one phase]].",
     ko: "모든 물질이 같은 상(예: 모두 기체)에 있는 평형." },
 
   { id: "e08", ch: 14, topic: "14.1 Equilibrium", x: true,
@@ -348,7 +348,7 @@ window.CONCEPTS = [
 
   { id: "a02", ch: 15, topic: "15.1 Brønsted · Lewis",
     q: "What is a conjugate acid–base pair?", qk: "짝산-짝염기 쌍",
-    a: "A [[conjugate acid–base pair|conjugate pair]] is an acid and its [[conjugate base]] (or a base and its [[conjugate acid]]); they differ by [[one proton|a single H+|one H+]]. The conjugate base is what remains after the acid [[loses|donates]] a proton.",
+    a: "A [[conjugate acid–base pair|conjugate pair]] can be defined as an acid and its [[conjugate base]] or a base and its [[conjugate acid]]. The two differ by [[one proton|a single H+|one H+]]; the conjugate base is what remains when one proton has been [[removed|donated|lost]] from the acid.",
     ko: "H⁺ 하나 차이 나는 산과 염기. 산이 H⁺ 를 잃고 남은 것이 짝염기." },
 
   { id: "a03", ch: 15, topic: "15.1 Brønsted · Lewis",
@@ -423,7 +423,7 @@ window.CONCEPTS = [
 
   { id: "a17", ch: 15, topic: "15.5 Weak acids",
     q: "Define the acid ionization constant Ka and explain what its magnitude tells us.", qk: "Ka 의 정의와 크기의 의미",
-    a: "Ka = [H+][A−]/[HA] is the [[equilibrium constant|constant]] for the [[ionization|dissociation]] of a weak acid. The [[larger|greater|bigger]] the Ka, the [[stronger]] the acid. Only [[weak]] acids have Ka values.",
+    a: "Ka, the [[acid ionization constant]], is the [[equilibrium constant]] for the [[ionization|dissociation]] of an acid: Ka = [H+][A−]/[HA]. The [[larger|greater|bigger]] the Ka, the [[stronger]] the acid. Only [[weak]] acids have Ka values.",
     ko: "Ka = [H⁺][A⁻]/[HA]. 클수록 강한 산. 약산에만 Ka 를 쓴다." },
 
   { id: "a18", ch: 15, topic: "15.5 Weak acids",

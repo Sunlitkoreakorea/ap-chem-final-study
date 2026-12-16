@@ -22,7 +22,7 @@ window.initExam = function (A) {
     return `<div class="model ess-model">${figHTML(e)}
       <h5>채점 포인트${checks ? " — 내 답에 있는 것만 체크" : ""}</h5>
       <ul class="rub">${e.rub.map((r, i) => `<li>${checks ? `<label><input type="checkbox" data-chk="${i}"${s.chk.includes(i) ? " checked" : ""}><span>${r}</span></label>` : r}</li>`).join("")}</ul>
-      <h5>영어 모범답안</h5><p class="en" lang="en">${esc(e.en)}</p><p class="ko">${esc(e.ko)}</p></div>`;
+      <h5>Model answer</h5><p class="en" lang="en">${esc(e.en)}</p><p class="ko">${esc(e.ko)}</p></div>`;
   }
   const headHTML = e => `<span class="badge ch${e.ch}">${e.sec}</span><span class="badge">${e.kind === "draw" ? "그림 + 설명" : "서술 · 유도"}</span>${e.hot ? `<span class="badge hw">${esc(e.hot)}</span>` : ""}`;
   const rateHTML = `<button type="button" class="btn btn-bad" data-w="bad">다시 볼래요</button><button type="button" class="btn btn-ok" data-w="ok">안 보고 썼어요</button>`;
@@ -34,7 +34,7 @@ window.initExam = function (A) {
     el.dataset.id = e.id;
     el.innerHTML = `<div class="prob-head">${headHTML(e)}<span class="state ${s.st || ""}">${s.st === "ok" ? "✓ 완료" : s.st === "bad" ? "다시 보기" : ""}</span></div>
       <h3 class="ess-t">${esc(e.t)}</h3>
-      <div class="stem"><p lang="en">${e.q}</p><p class="muted">${esc(e.qk)}</p></div>
+      <div class="stem"><p lang="en">${e.q}</p><p class="muted kohelp">${esc(e.qk)}</p></div>
       <div class="pad${strokes[e.id] ? "" : " hide"}"><canvas width="1200" height="560" aria-label="그림 그리는 칸"></canvas>
         <div class="prob-actions"><button type="button" class="btn" data-w="undo">한 획 지우기</button><button type="button" class="btn" data-w="clear">모두 지우기</button></div></div>
       <textarea class="ess-ans" placeholder="종이에 쓰거나, 여기에 영어로 답을 써 보세요" aria-label="답안 입력">${esc(s.txt)}</textarea>
@@ -135,8 +135,8 @@ window.initExam = function (A) {
   function mockItemHTML(it, n, fin) {
     const o = it.o, mk = mock.marks[it.id];
     let q, a;
-    if (it.k === "card") { q = `<p lang="en">${esc(o.q)}</p><p class="muted">${esc(o.qk)} — 영어로 쓰세요</p>`; a = `<div class="model"><div class="en" lang="en">${A.answerHTML(o.a, false)}</div><div class="ko">${esc(o.ko)}</div></div>`; }
-    else if (it.k === "ess") { q = `<p lang="en">${o.q}</p><p class="muted">${esc(o.qk)}</p>`; a = modelHTML(o, false); }
+    if (it.k === "card") { q = `<p lang="en">${esc(o.q)}</p><p class="muted"><span class="kohelp">${esc(o.qk)} — </span>Write in English.</p>`; a = `<div class="model"><div class="en" lang="en">${A.answerHTML(o.a, false)}</div><div class="ko">${esc(o.ko)}</div></div>`; }
+    else if (it.k === "ess") { q = `<p lang="en">${o.q}</p><p class="muted kohelp">${esc(o.qk)}</p>`; a = modelHTML(o, false); }
     else {
       q = o.stem + o.parts.map(p => `<div class="part">${p.label ? `<span class="plabel">${p.label}</span>` : ""}${p.prompt || ""}${p.type === "mc" ? `<ol class="mopts" type="A">${p.options.map(x => `<li>${x}</li>`).join("")}</ol>` : ""}</div>`).join("");
       a = `<div class="sol"><h5>정답</h5><p>${o.parts.map(p => `${p.label || ""} <b>${p.type === "mc" ? "ABCDEF"[p.answer] : p.type === "num" ? A.fmtVal(p.answer) + " " + (p.unit || "") : "풀이 참고"}</b>`).join(" &nbsp; ")}</p><h5>풀이</h5>${o.solution || ""}</div>`;

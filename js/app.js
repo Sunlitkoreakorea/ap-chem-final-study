@@ -31,6 +31,13 @@
     return String(Number(x.toPrecision(n)));
   }
 
+  /* ============================== 한국어 해설 ============================== */
+  // 서술형은 영어로 쓰므로 기본은 영어만. 버튼으로 한국어 해설을 켠다.
+  const koBtn = $("#koBtn");
+  const setKo = on => { document.documentElement.setAttribute("data-ko", on ? "on" : "off"); koBtn.setAttribute("aria-pressed", on); koBtn.textContent = on ? "한국어 해설 끄기" : "한국어 해설 보기"; store.set("apchem.ko", on); };
+  setKo(store.get("apchem.ko", false));
+  koBtn.addEventListener("click", () => setKo(document.documentElement.getAttribute("data-ko") !== "on"));
+
   /* ============================== theme ============================== */
   $("#themeBtn").addEventListener("click", () => {
     const cur = document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
@@ -430,7 +437,7 @@
     if (mem.mode === "flash") {
       body.innerHTML = `<div class="stage">
         <div class="fc-wrap"><div class="flashcard c${c.ch}${mem.flipped ? " flipped" : ""}" data-m="flip" tabindex="0" role="button" aria-label="카드 뒤집기" style="--accent:var(--c${c.ch})">
-          <div class="fc-face fc-front" aria-hidden="${mem.flipped}"><div class="fc-meta">${tagsHTML(c)}</div><div class="fc-q">${esc(c.q)}</div><div class="muted" style="margin-top:8px">${esc(c.qk)}</div><div class="fc-hint">눌러서 답 확인 · <span class="kbd">Space</span></div></div>
+          <div class="fc-face fc-front" aria-hidden="${mem.flipped}"><div class="fc-meta">${tagsHTML(c)}</div><div class="fc-q">${esc(c.q)}</div><div class="muted kohelp" style="margin-top:8px">${esc(c.qk)}</div><div class="fc-hint">눌러서 답 확인 · <span class="kbd">Space</span></div></div>
           <div class="fc-face fc-back" aria-hidden="${!mem.flipped}"><div class="fc-meta">${tagsHTML(c)}</div><div class="en">${answerHTML(c.a, false)}</div><div class="ko">${esc(c.ko)}</div></div>
         </div></div>${mem.flipped ? rate : `<div class="fc-actions"><button type="button" class="btn btn-primary" data-m="flip">답 보기</button></div>`}${nav}</div>`;
       return;
@@ -446,7 +453,7 @@
       }
       const model = ck && ck.shown ? `<div class="model"><div class="en">${answerHTML(c.a, false)}</div><div class="ko">${esc(c.ko)}</div></div>${rate}` : "";
       body.innerHTML = `<div class="stage"><div class="card write-box" style="border-top:5px solid var(--c${c.ch})">
-        <div class="fc-meta">${tagsHTML(c)}</div><div class="fc-q">${esc(c.q)}</div><div class="muted" style="margin:4px 0 10px">${esc(c.qk)} — 영어로 써 보세요 (한국어 용어도 인정)</div>
+        <div class="fc-meta">${tagsHTML(c)}</div><div class="fc-q">${esc(c.q)}</div><div class="muted" style="margin:4px 0 10px"><span class="kohelp">${esc(c.qk)} — </span>Write the definition in English.</div>
         <textarea class="ans" placeholder="여기에 답을 써 보세요…" aria-label="답안 입력">${esc(mem.written)}</textarea>
         <div class="prob-actions"><button type="button" class="btn btn-primary" data-m="check">채점 도우미</button><button type="button" class="btn" data-m="show">모범답안만 보기</button></div>
         ${resHTML}${model}</div>${nav}</div>`;
@@ -455,7 +462,7 @@
 
     if (mem.mode === "cloze") {
       body.innerHTML = `<div class="stage"><div class="card" style="border-top:5px solid var(--c${c.ch})">
-        <div class="fc-meta">${tagsHTML(c)}</div><div class="fc-q">${esc(c.q)}</div><div class="muted" style="margin:4px 0 12px">${esc(c.qk)} — 빈칸을 눌러 확인하세요.</div>
+        <div class="fc-meta">${tagsHTML(c)}</div><div class="fc-q">${esc(c.q)}</div><div class="muted" style="margin:4px 0 12px"><span class="kohelp">${esc(c.qk)} — </span>빈칸을 눌러 확인하세요.</div>
         <div class="cloze-text">${answerHTML(c.a, true)}</div>
         <div class="prob-actions"><button type="button" class="btn" data-m="reveal-all">모두 보기</button><button type="button" class="btn" data-m="cover-all">다시 가리기</button></div>
         <div class="ko muted" style="margin-top:10px;font-size:.92rem">${esc(c.ko)}</div></div>${rate}${nav}</div>`;

@@ -559,3 +559,8 @@ code { font-family: var(--mono); background: var(--surface-2); padding: 1px 6px;
 .pred li > div { display: inline-flex; flex-direction: column; width: calc(100% - 70px); vertical-align: middle; }
 .pred li .muted { font-size: .86rem; }
 .pred li .btn.go { float: right; margin-top: 4px; }
+
+/* ---------- 한국어 해설 (기본은 숨김) ---------- */
+html:not([data-ko="on"]) :is(#memorizeApp, #writeApp) :is(.ko, .kohelp) { display: none !important; }
+.ko-btn { font-size: .8rem; padding: 4px 10px; white-space: nowrap; }
+.ko-btn[aria-pressed="true"] { background: var(--accent-soft, #e8f0ff); }
