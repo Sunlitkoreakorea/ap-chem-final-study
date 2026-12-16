@@ -629,7 +629,7 @@
       parts: [{ type: "num", answer: 12.30, unit: "", abs: 0.02 }],
       solution: R`<p>$[\mathrm{OH^-}]=2(0.010)=0.020$ M ⇒ $\mathrm{pOH}=1.70$ ⇒ $\mathrm{pH}=14.00-1.70=12.30$.</p>` },
 
-    { id: "p15-24", num: "선생님 19번", ch: 15, topic: "15.5 약산 Ka", src: "concept", srcLabel: "선생님 기출형", level: 2,
+    { id: "p15-24", num: "선생님 19번", ch: 15, topic: "15.5 약산 Ka", src: "teacher", srcLabel: "선생님 기출형", level: 2,
       stem: R`<p>At 25 °C, 50 mL of 2.0 M HA ($K_a=1.8\times10^{-5}$) is diluted by adding 100 mL of water. $\ce{HA(aq) + H2O(l) <=> H3O+(aq) + A-(aq)}$. Calculate the pH of the final solution.</p>`,
       parts: [{ type: "num", answer: 2.46, unit: "", abs: 0.02 }],
       solution: R`<ol class="steps"><li>희석 먼저: 몰수 $=2.0\times0.050=0.10$ mol, 전체 부피 $=150$ mL ⇒ $[\ce{HA}]_0=\dfrac{0.10}{0.150}=0.667$ M. (ICE에는 농도가 들어가야 한다)</li>
@@ -637,7 +637,7 @@
         <li>5 % 검사: $\dfrac{3.46\times10^{-3}}{0.667}\times100=0.52\%<5\%$ ⇒ 근사 OK.</li>
         <li>$\mathrm{pH}=-\log(3.46\times10^{-3})=2.46$. (희석 전 2.0 M 그대로 넣으면 2.22로 틀린다)</li></ol>` },
 
-    { id: "p15-25", num: "선생님 21번", ch: 15, topic: "15.8 다양성자산", src: "concept", srcLabel: "선생님 기출형", level: 3,
+    { id: "p15-25", num: "선생님 21번", ch: 15, topic: "15.8 다양성자산", src: "teacher", srcLabel: "선생님 기출형", level: 3,
       stem: R`<p>At 25 °C, calculate the concentrations (M) of all species in 1.0 M $\ce{H3PO4}$. ($K_{a_1}=7.5\times10^{-3}$, $K_{a_2}=6.2\times10^{-8}$, $K_{a_3}=4.8\times10^{-13}$, $K_w=1.0\times10^{-14}$)</p>`,
       parts: [
         { label: "(a)", prompt: R`$[\mathrm H^+]=[\ce{H2PO4-}]$`, type: "num", answer: 0.0829, unit: "M", tol: 0.03 },

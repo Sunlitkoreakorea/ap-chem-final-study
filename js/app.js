@@ -494,7 +494,7 @@
   /* ============================== PRACTICE ============================== */
   const PROB_KEY = "apchem.prob.v1";
   let probState = store.get(PROB_KEY, {});
-  const prac = { mode: store.get("apchem.prac.mode", "bank"), ch: "all", src: "all", lv: "all", state: "all", q: "", page: 1, order: null, gen: "all", showOut: false, genProb: null, genStats: store.get("apchem.gen.v1", { ok: 0, tot: 0 }) };
+  const prac = { mode: store.get("apchem.prac.mode", "bank"), ch: "all", src: "pdf", lv: "all", state: "all", q: "", page: 1, order: null, gen: "all", showOut: false, genProb: null, genStats: store.get("apchem.gen.v1", { ok: 0, tot: 0 }) };
   const PAGE = 8;
   const SRC_LABEL = { book: ["book", "교재"], hw: ["hw", "숙제(HW)"], ap: ["ap", "AP 문제"], concept: ["", "추가 연습"], gen: ["gen", "랜덤"] };
   // 슬라이드(PDF)에 실린 문제를 단원별 쪽수 순서로 먼저, 그 뒤에 보충 문제를 원래 순서대로
@@ -578,6 +578,8 @@
     let list = PROBLEMS.filter(p => (prac.showOut || !isOut(p)) && (prac.ch === "all" || p.ch === +prac.ch) &&
       (!bankLike() || prac.lv === "all" || (prac.lv === "1" ? p.level === 1 : p.level >= 2)) &&
       (prac.src === "all" || (prac.src === "pdf" ? !!p.pg : p.src === prac.src)) && (!q || q.split(",").some(x => x && normNum(cardNum(p)).includes(x))));
+    // PPT 문제는 슬라이드 쪽 순서대로
+    if (prac.src === "pdf") { const ix = new Map(PROBLEMS.map((p, i) => [p.id, i])); list = list.slice().sort((a, b) => a.ch - b.ch || a.pg - b.pg || ix.get(a.id) - ix.get(b.id)); }
     if (prac.mode === "wrong") list = list.filter(p => overall(p, getPS(p.id)) === "bad");
     else if (prac.mode === "bank" && prac.state === "todo") list = list.filter(p => overall(p, getPS(p.id)) == null);
     else if (prac.mode === "bank" && prac.state === "bad") list = list.filter(p => overall(p, getPS(p.id)) === "bad");
@@ -588,12 +590,12 @@
 
   function renderPractice() {
     const ctr = $("#pControls");
-    const modes = [["bank", "문제 은행"], ["explain", "해설 보기"], ["gen", "랜덤 생성"], ["wrong", "오답 노트"]];
+    const modes = [["bank", "문제 은행"], ["explain", "해설 보기"], ["wrong", "오답 노트"], ["gen", "랜덤 숫자 연습 (PPT 밖)"]];
     const chips = [["all", "전체", ""], ["13", "13", "c13"], ["14", "14", "c14"], ["15", "15", "c15"]];
     let html = `<div class="mode-seg">${modes.map(([k, l]) => `<button type="button" class="btn" data-p="mode" data-v="${k}" aria-pressed="${prac.mode === k}">${l}</button>`).join("")}</div>
       <div class="toolbar"><div class="grp"><span class="lbl">단원</span>${chips.map(([k, l, c]) => `<button type="button" class="chip ${c}" data-p="ch" data-v="${k}" aria-pressed="${prac.ch === k}">${l}</button>`).join("")}</div>`;
     if (bankLike()) {
-      html += `<div class="grp"><label class="lbl" for="sSel">출처</label><select id="sSel" class="search" style="flex:none;max-width:none">${[["all", "전체"], ["pdf", "PDF 문제 (원래 번호)"], ["book", "교재"], ["hw", "숙제(HW)"], ["ap", "AP 문제"], ["concept", "추가 연습"]].map(([k, l]) => `<option value="${k}"${prac.src === k ? " selected" : ""}>${l}</option>`).join("")}</select></div>
+      html += `<div class="grp"><label class="lbl" for="sSel">출처</label><select id="sSel" class="search" style="flex:none;max-width:none">${[["pdf", "PPT 문제 (슬라이드 순서)"], ["teacher", "선생님 기출형"], ["book", "PPT 중 교재 예제·연습문제"], ["hw", "PPT 중 숙제(HW)"], ["ap", "PPT 중 AP 문제"], ["concept", "추가 연습 (PPT 밖)"], ["all", "전체 (추가 연습 포함)"]].map(([k, l]) => `<option value="${k}"${prac.src === k ? " selected" : ""}>${l}</option>`).join("")}</select></div>
         <div class="grp"><label class="lbl" for="lvSel">난이도</label><select id="lvSel" class="search" style="flex:none;max-width:none">${[["all", "전체"], ["1", "●○○"], ["2", "●●○ 이상"]].map(([k, l]) => `<option value="${k}"${prac.lv === k ? " selected" : ""}>${l}</option>`).join("")}</select></div>
         <div class="grp"><label class="lbl" for="pNum">번호</label><input id="pNum" class="search numsearch" type="search" inputmode="text" autocomplete="off" spellcheck="false" placeholder="예: 13.16 · Ex 14.9 · AP 6" value="${esc(prac.q)}"></div>
         ${prac.mode === "bank" ? `<div class="grp"><label class="lbl" for="stSel">상태</label><select id="stSel" class="search" style="flex:none;max-width:none">${[["all", "전체"], ["todo", "안 푼 문제"], ["bad", "틀린 문제"], ["ok", "푼 문제"]].map(([k, l]) => `<option value="${k}"${prac.state === k ? " selected" : ""}>${l}</option>`).join("")}</select></div>
@@ -864,7 +866,7 @@
       location.hash = "#memorize";
     },
     openPrac(o) {
-      Object.assign(prac, { mode: o.mode, ch: o.ch, lv: o.lv, q: o.q, src: "all", state: "all", page: 1, genProb: null });
+      Object.assign(prac, { mode: o.mode, ch: o.ch, lv: o.lv, q: o.q, src: o.src || "pdf", state: "all", page: 1, genProb: null });
       if (inited.practice) renderPractice();
       location.hash = "#practice";
     }

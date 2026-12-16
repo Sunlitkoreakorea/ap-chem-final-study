@@ -117,7 +117,7 @@ window.initExam = function (A) {
     CH.forEach(c => {
       cards.push(...pick(CONCEPTS.filter(x => x.ch === c && !isOut(x)), 1).map(x => x.id));
       essays.push(...pick(ESSAYS.filter(x => x.ch === c), 1).map(x => x.id));
-      probs.push(...pick(PROBLEMS.filter(x => x.ch === c && !isOut(x) && x.level >= 2 && x.parts.some(p => p.type === "num")), 1).map(x => x.id));
+      probs.push(...pick(PROBLEMS.filter(x => x.ch === c && x.pg && !isOut(x) && x.level >= 2 && x.parts.some(p => p.type === "num")), 1).map(x => x.id));
     });
     mock = { cards, essays, probs, start: Date.now(), end: 0, marks: {} };
     saveMock();
@@ -218,7 +218,7 @@ window.initExam = function (A) {
     ["다양성자산: Ex 15.11 모든 화학종 (OH⁻ 포함)", "“나와용” · “예시에서 크게 달라지지 않게 낼 것”", ["prac", 15, "all", "Ex 15.11, Practice Exercise (Ex 15.11"]],
     ["브뢴스테드·루이스 정의와 그 한계 (물, BF₃ + NH₃)", "아레니우스로 설명 불가 → 브뢴스테드, H⁺ 이동 없음 → 루이스", ["write", 15]],
     ["Define and compare (선생님 18번 유형)", "“Define and compare Brønsted, Lewis 산염기”처럼 두 개념을 정의하고 비교. 정의는 교과서 영어 문장 그대로", ["mem", "all", "write", "all", "dc"]],
-    ["선생님 19·21번 유형: 희석 후 pH, 다양성자산 모든 화학종", "약산 ICE에 희석과 H₃PO₄를 얹은 계산", ["prac", 15, "all", "선생님"]]
+    ["선생님 19·21번 유형: 희석 후 pH, 다양성자산 모든 화학종", "약산 ICE에 희석과 H₃PO₄를 얹은 계산", ["prac", 15, "all", "", "teacher"]]
   ];
   // go: [이동할 곳, 단원, 옵션]
   const PLAN = [
@@ -235,9 +235,9 @@ window.initExam = function (A) {
       { tm: "09:00–10:00", h: "암기 2회차", tasks: [["‘헷갈려요’ 카드를 쓰기 연습으로 영어로 직접 쓰기", ["mem", "all", "write", "unsure"]], ["Define & compare 20개 빈칸 모드로 한 바퀴", ["mem", "all", "cloze", "all", "dc"]]] },
       { tm: "10:10–12:10", h: "서술·그림 13·14단원", tasks: [["13단원 8문제를 종이에 쓰고 채점 포인트 확인", ["write", 13]], ["14단원 11문제 (14.3 유도는 2년 전 기출)", ["write", 14]]] },
       { tm: "13:10–14:10", h: "서술·그림 15단원", ch: 15, tasks: [["15단원 7문제", ["write", 15]]] },
-      { tm: "14:20–15:20", h: "13단원 계산", ch: 13, tasks: [["오답률 80 %였던 아레니우스부터", ["study", "s13-4"]], ["난이도 ●●○ 이상 모두 풀기", ["prac", 13, "2"]]] },
-      { tm: "15:20–16:20", h: "14단원 계산", ch: 14, tasks: [["2년 전 변형 출제된 14.25 해리부터", ["prac", 14, "all", "14.25"]], ["난이도 ●●○ 이상 모두 풀기", ["prac", 14, "2"]]] },
-      { tm: "16:20–17:20", h: "15단원 계산", ch: 15, tasks: [["주요 유형 15.44, 15.56, 15.64부터", ["prac", 15, "all", "15.44, 15.56, 15.64"]], ["난이도 ●●○ 이상 모두 풀기", ["prac", 15, "2"]], ["시간이 남으면 학습지 도전 문제", null]] },
+      { tm: "14:20–15:20", h: "13단원 계산", ch: 13, tasks: [["오답률 80 %였던 아레니우스부터", ["study", "s13-4"]], ["PPT 문제 14개를 슬라이드 순서대로 (Ex 13.1 ~ AP 11)", ["prac", 13, "all"]]] },
+      { tm: "15:20–16:20", h: "14단원 계산", ch: 14, tasks: [["2년 전 변형 출제된 14.25 해리부터", ["prac", 14, "all", "14.25"]], ["PPT 문제 14개를 슬라이드 순서대로 (Ex 14.2 ~ AP 15)", ["prac", 14, "all"]]] },
+      { tm: "16:20–17:20", h: "15단원 계산", ch: 15, tasks: [["주요 유형 15.44, 15.56, 15.64부터", ["prac", 15, "all", "15.44, 15.56, 15.64"]], ["PPT 문제 18개를 슬라이드 순서대로 (Ex 15.2 ~ AP 4)", ["prac", 15, "all"]], ["선생님 기출형 19·21번", ["prac", 15, "all", "", "teacher"]]] },
       { tm: "18:30–19:00", h: "암기 3회차", tasks: [["아직 ‘헷갈려요’인 카드만 쓰기", ["mem", "all", "write", "unsure"]], ["Define & compare 중 ‘헷갈려요’를 종이에 쓰기", ["mem", "all", "write", "unsure", "dc"]]] },
       { tm: "19:00–19:50", h: "50분 모의시험", tasks: [["연습지 1장, 교무계산기만 꺼내고 풀기", ["mock"]]] },
       { tm: "20:00–21:30", h: "틀린 것 0개 만들기", tasks: [["모의시험과 오답 노트 다시 풀기", ["wrong"]], ["‘다시 볼 것’ 그림·서술 다시 쓰기", ["write", "all", "bad"]]] },
@@ -252,7 +252,7 @@ window.initExam = function (A) {
   const today = () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; };
 
   function progress(ch) {
-    const c = CONCEPTS.filter(x => x.ch === ch && !isOut(x) && !x.dc), e = ESSAYS.filter(x => x.ch === ch), p = PROBLEMS.filter(x => x.ch === ch && !isOut(x));
+    const c = CONCEPTS.filter(x => x.ch === ch && !isOut(x) && !x.dc), e = ESSAYS.filter(x => x.ch === ch), p = PROBLEMS.filter(x => x.ch === ch && x.pg && !isOut(x));
     return [["개념", c.filter(x => A.memState(x.id) === "known").length, c.length, ["mem", ch, "flash"]],
       ["그림·서술", e.filter(x => getE(x.id).st === "ok").length, e.length, ["write", ch, "todo"]],
       ["문제", p.filter(x => A.probResult(x) === "ok").length, p.length, ["prac", ch, "all"]]];
@@ -285,7 +285,7 @@ window.initExam = function (A) {
     const [to, ch, x, y, z] = g;
     if (to === "study") location.hash = "#" + (typeof ch === "number" ? "ch" + ch : ch);
     else if (to === "mem") A.openMem({ ch: String(ch), mode: x, status: y || "all", set: z });
-    else if (to === "prac") A.openPrac({ mode: "bank", ch: String(ch), lv: x, q: y || "" });
+    else if (to === "prac") A.openPrac({ mode: "bank", ch: String(ch), lv: x, q: y || "", src: z });
     else if (to === "wrong") A.openPrac({ mode: "wrong", ch: "all", lv: "all", q: "" });
     else {
       if (to === "mock") W.view = "mock"; else { W.view = "list"; W.ch = String(ch); W.kind = "all"; W.st = x || "all"; }
