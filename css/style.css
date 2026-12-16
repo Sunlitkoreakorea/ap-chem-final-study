@@ -572,6 +572,15 @@ html:not([data-ko="on"]) :is(#memorizeApp, #writeApp, .callout.def) :is(.ko, .ko
 /* ---------- KEY TERMS (PPT 영영 정의) ---------- */
 .callout.terms ul { margin: 6px 0 0; padding-left: 1.2em; }
 .callout.terms li { margin: 6px 0; line-height: 1.6; }
-.callout.terms li.hl > b { background: linear-gradient(transparent 15%, #ffe066 15%, #ffe066 90%, transparent 90%); color: #1a1a1a; padding: 0 2px; }
+.callout.terms li.hl-old > b { background: linear-gradient(transparent 15%, #ffe066 15%, #ffe066 90%, transparent 90%); color: #1a1a1a; padding: 0 2px; }
 .callout.terms .pg { font-size: .75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0 5px; white-space: nowrap; }
 .callout.terms .hl-key { font-weight: 600; letter-spacing: 0; margin-left: 8px; background: #ffe066; color: #1a1a1a; padding: 0 5px; border-radius: 4px; font-size: .72rem; }
+
+.callout.terms li.k-orig > b { background: linear-gradient(transparent 15%, #ffe066 15%, #ffe066 90%, transparent 90%); color: #1a1a1a; padding: 0 2px; }
+.callout.terms li.k-class > b { border-bottom: 2px solid #e0b000; }
+.callout.terms li.k-out { opacity: .6; }
+.callout.terms .tag { font-size: .7rem; font-weight: 600; border-radius: 4px; padding: 0 5px; margin-left: 4px; white-space: nowrap; }
+.callout.terms .tag.orig { background: #ffe066; color: #1a1a1a; }
+.callout.terms .tag.cls { border: 1px solid #e0b000; color: var(--text); }
+.callout.terms .tag.book { border: 1px dashed var(--muted); color: var(--muted); }
+.callout.terms .tag.out { border: 1px solid var(--muted); color: var(--muted); text-decoration: line-through; }
