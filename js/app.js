@@ -260,7 +260,7 @@
   let memStatus = store.get(MEM_KEY, {});
   // 시험 범위 밖 항목: 슬라이드의 빨간 X(x), 선생님 안내로 제외된 부분(out), 슬라이드에 없는 교재 보충(sup)
   const isOut = o => !!(o.x || o.out || o.sup);
-  const mem = { mode: store.get("apchem.mem.mode", "flash"), ch: "all", showX: false, status: "all", idx: 0, flipped: false, order: null, search: "", written: "", checked: null, revealed: {} };
+  const mem = { mode: store.get("apchem.mem.mode", "flash"), ch: "all", set: "def", showX: false, status: "all", idx: 0, flipped: false, order: null, search: "", written: "", checked: null, revealed: {} };
 
   function parseA(a) {
     const out = []; let last = 0; const re = /\[\[(.+?)\]\]/g; let m;
@@ -300,7 +300,7 @@
   }
 
   function memPool() {
-    let list = CONCEPTS.filter(c => (mem.showX || !isOut(c)) && (mem.ch === "all" || c.ch === +mem.ch));
+    let list = CONCEPTS.filter(c => (mem.showX || !isOut(c)) && (mem.set === "dc" ? c.dc : !c.dc) && (mem.ch === "all" || c.ch === +mem.ch));
     if (mem.status !== "all") list = list.filter(c => (memStatus[c.id] || "new") === mem.status);
     if (mem.order) {
       const pos = new Map(mem.order.map((id, i) => [id, i]));
@@ -355,6 +355,7 @@
     const a = t.dataset.m;
     if (a === "mode") { mem.mode = t.dataset.v; store.set("apchem.mem.mode", mem.mode); mem.idx = 0; resetCard(); renderMem(); }
     else if (a === "ch") { mem.ch = t.dataset.v; mem.idx = 0; resetCard(); renderMem(); }
+    else if (a === "set") { mem.set = t.dataset.v; mem.idx = 0; resetCard(); renderMem(); }
     else if (a === "shuffle") { mem.order = shuffle(CONCEPTS.map(c => c.id)); mem.idx = 0; resetCard(); renderMem(); }
     else if (a === "reset-order") { mem.order = null; mem.idx = 0; resetCard(); renderMem(); }
     else if (a === "flip") { mem.flipped = !mem.flipped; renderMemBody(); }
@@ -383,7 +384,7 @@
   }
 
   function memStats() {
-    const all = CONCEPTS.filter(c => (mem.showX || !isOut(c)) && (mem.ch === "all" || c.ch === +mem.ch));
+    const all = CONCEPTS.filter(c => (mem.showX || !isOut(c)) && (mem.set === "dc" ? c.dc : !c.dc) && (mem.ch === "all" || c.ch === +mem.ch));
     let known = 0, unsure = 0;
     all.forEach(c => { const s = memStatus[c.id]; if (s === "known") known++; else if (s === "unsure") unsure++; });
     return { total: all.length, known, unsure, fresh: all.length - known - unsure };
@@ -400,6 +401,10 @@
     const root = $("#memorizeApp");
     const modes = [["flash", "플래시카드"], ["write", "쓰기 연습"], ["cloze", "빈칸 채우기"], ["list", "목록 · 검색"]];
     root.innerHTML = `
+      <div class="toolbar">
+        <div class="grp"><span class="lbl">카드</span>${[["def", "정의 (Define)"], ["dc", "Define & compare"]].map(([k, l]) => `<button type="button" class="chip" data-m="set" data-v="${k}" aria-pressed="${mem.set === k}">${l}</button>`).join("")}</div>
+      </div>
+      ${mem.set === "dc" ? `<p class="callout tip dc-tip">선생님 18번 “<span lang="en" style="font-weight:700">Define and compare Brønsted and Lewis acids and bases</span>” 유형이에요. 답은 늘 같은 순서로 쓰세요: <span style="font-weight:700">① A의 정의 → ② B의 정의 → ③ Similarity → ④ Difference → ⑤ Example</span>. 정의 문장은 슬라이드 영어 그대로예요.</p>` : ""}
       <div class="toolbar">
         <div class="grp"><span class="lbl">방식</span>${modes.map(([k, l]) => `<button type="button" class="chip" data-m="mode" data-v="${k}" aria-pressed="${mem.mode === k}">${l}</button>`).join("")}</div>
       </div>
@@ -854,7 +859,7 @@
       savePS(); if (inited.practice) renderPractice();
     },
     openMem(o) {
-      Object.assign(mem, { ch: o.ch, mode: o.mode, status: o.status, idx: 0 }); resetCard();
+      Object.assign(mem, { ch: o.ch, mode: o.mode, status: o.status, set: o.set || "def", idx: 0 }); resetCard();
       if (inited.memorize) renderMem();
       location.hash = "#memorize";
     },

@@ -627,6 +627,29 @@
     { id: "p15-23", ch: 15, topic: "15.4 산·염기 세기", src: "concept", srcLabel: "개념 확인", level: 1,
       stem: R`<p>0.010 M $\ce{Ba(OH)2}$ 수용액의 pH 는? (25 °C)</p>`,
       parts: [{ type: "num", answer: 12.30, unit: "", abs: 0.02 }],
-      solution: R`<p>$[\mathrm{OH^-}]=2(0.010)=0.020$ M ⇒ $\mathrm{pOH}=1.70$ ⇒ $\mathrm{pH}=14.00-1.70=12.30$.</p>` }
+      solution: R`<p>$[\mathrm{OH^-}]=2(0.010)=0.020$ M ⇒ $\mathrm{pOH}=1.70$ ⇒ $\mathrm{pH}=14.00-1.70=12.30$.</p>` },
+
+    { id: "p15-24", num: "선생님 19번", ch: 15, topic: "15.5 약산 Ka", src: "concept", srcLabel: "선생님 기출형", level: 2,
+      stem: R`<p>At 25 °C, 50 mL of 2.0 M HA ($K_a=1.8\times10^{-5}$) is diluted by adding 100 mL of water. $\ce{HA(aq) + H2O(l) <=> H3O+(aq) + A-(aq)}$. Calculate the pH of the final solution.</p>`,
+      parts: [{ type: "num", answer: 2.46, unit: "", abs: 0.02 }],
+      solution: R`<ol class="steps"><li>희석 먼저: 몰수 $=2.0\times0.050=0.10$ mol, 전체 부피 $=150$ mL ⇒ $[\ce{HA}]_0=\dfrac{0.10}{0.150}=0.667$ M. (ICE에는 농도가 들어가야 한다)</li>
+        <li>ICE: $K_a=\dfrac{x^2}{0.667-x}=1.8\times10^{-5}$ ⇒ 근사 $x=\sqrt{1.8\times10^{-5}\times0.667}=3.46\times10^{-3}$ M.</li>
+        <li>5 % 검사: $\dfrac{3.46\times10^{-3}}{0.667}\times100=0.52\%<5\%$ ⇒ 근사 OK.</li>
+        <li>$\mathrm{pH}=-\log(3.46\times10^{-3})=2.46$. (희석 전 2.0 M 그대로 넣으면 2.22로 틀린다)</li></ol>` },
+
+    { id: "p15-25", num: "선생님 21번", ch: 15, topic: "15.8 다양성자산", src: "concept", srcLabel: "선생님 기출형", level: 3,
+      stem: R`<p>At 25 °C, calculate the concentrations (M) of all species in 1.0 M $\ce{H3PO4}$. ($K_{a_1}=7.5\times10^{-3}$, $K_{a_2}=6.2\times10^{-8}$, $K_{a_3}=4.8\times10^{-13}$, $K_w=1.0\times10^{-14}$)</p>`,
+      parts: [
+        { label: "(a)", prompt: R`$[\mathrm H^+]=[\ce{H2PO4-}]$`, type: "num", answer: 0.0829, unit: "M", tol: 0.03 },
+        { label: "(b)", prompt: R`$[\ce{H3PO4}]$`, type: "num", answer: 0.917, unit: "M", tol: 0.02 },
+        { label: "(c)", prompt: R`$[\ce{HPO4^2-}]$`, type: "num", answer: 6.2e-8, unit: "M", tol: 0.03 },
+        { label: "(d)", prompt: R`$[\ce{PO4^3-}]$`, type: "num", answer: 3.6e-19, unit: "M", tol: 0.05 },
+        { label: "(e)", prompt: R`$[\ce{OH-}]$`, type: "num", answer: 1.2e-13, unit: "M", tol: 0.05 }
+      ],
+      solution: R`<ol class="steps"><li>1단계: $\ce{H3PO4 <=> H+ + H2PO4-}$, $\dfrac{x^2}{1.0-x}=7.5\times10^{-3}$. 근사하면 $x=0.087$인데 $8.7\%>5\%$ ⇒ <b>근의 공식</b>: $x^2+7.5\times10^{-3}x-7.5\times10^{-3}=0$ ⇒ $x=0.0829$ M.</li>
+        <li>$[\mathrm H^+]=[\ce{H2PO4-}]=0.0829$ M, $[\ce{H3PO4}]=1.0-0.0829=0.917$ M.</li>
+        <li>2단계: $K_{a_2}=\dfrac{[\mathrm H^+][\ce{HPO4^2-}]}{[\ce{H2PO4-}]}$에서 $[\mathrm H^+]\approx[\ce{H2PO4-}]$가 약분 ⇒ $[\ce{HPO4^2-}]=K_{a_2}=6.2\times10^{-8}$ M.</li>
+        <li>3단계: $[\ce{PO4^3-}]=\dfrac{K_{a_3}[\ce{HPO4^2-}]}{[\mathrm H^+]}=\dfrac{(4.8\times10^{-13})(6.2\times10^{-8})}{0.0829}=3.6\times10^{-19}$ M.</li>
+        <li><b>OH⁻도 화학종</b>: $[\ce{OH-}]=\dfrac{K_w}{[\mathrm H^+]}=\dfrac{1.0\times10^{-14}}{0.0829}=1.2\times10^{-13}$ M.</li></ol>` }
   ];
 })();

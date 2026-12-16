@@ -566,3 +566,5 @@ html:not([data-ko="on"]) :is(#memorizeApp, #writeApp, .callout.def) :is(.ko, .ko
 .ko-btn[aria-pressed="true"] { background: var(--accent-soft, #e8f0ff); }
 
 .callout.def .ko { color: var(--muted); font-size: .92em; }
+
+.dc-tip { display: block; margin: 0 0 10px; font-size: .92rem; }

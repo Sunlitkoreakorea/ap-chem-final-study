@@ -1,0 +1,97 @@
+/*
+ * Define & compare 카드
+ *  선생님 시험의 “18. Define and compare Brønsted and Lewis acids and bases.” 같은 문항 대비.
+ *  답은 늘 같은 순서로 쓴다: ① A의 정의 ② B의 정의 ③ Similarity ④ Difference ⑤ Example.
+ *  정의 문장은 수업 슬라이드의 영어 문장을 그대로 쓴다.
+ *  data-concepts.js 다음에 읽혀 CONCEPTS 에 dc: true 로 덧붙는다.
+ */
+(function () {
+  const DC = [
+    /* ===== 13 Kinetics ===== */
+    { id: "dc13-1", ch: 13, topic: "13.1 Reaction rate",
+      q: "Define and compare average rate and instantaneous rate.", qk: "평균 속도와 순간 속도를 정의하고 비교하시오.",
+      a: "The [[average rate]] is the change in concentration over a [[time interval]]; on a concentration–time graph it is the slope of the line joining [[two points]]. The [[instantaneous rate]] is the rate at a [[specific instant]] in time; it is the slope of the [[tangent]] to the curve at that point. Similarity: both are changes in concentration per unit time (M/s). Difference: the average rate is taken over an interval, while the instantaneous rate is taken at one moment. The instantaneous rate at [[t = 0|time zero]] is the [[initial rate]].",
+      ko: "평균 = 두 점을 잇는 직선의 기울기, 순간 = 접선의 기울기. t = 0의 순간 속도가 초기 속도." },
+    { id: "dc13-2", ch: 13, topic: "13.2 Rate law",
+      q: "Define and compare the reaction rate and the rate constant.", qk: "반응 속도와 속도 상수를 정의하고 비교하시오.",
+      a: "The [[reaction rate]] is the change in the [[concentration]] of a reactant or a product with [[time]] (M/s). The [[rate constant]] (k) is a [[constant of proportionality|proportionality constant]] between the reaction rate and the concentration of reactant: rate = k[A]^x[B]^y. Similarity: both depend on [[temperature]]. Difference: the rate [[changes with concentration|depends on concentration]] and decreases as the reaction proceeds, but k is [[not affected by the concentration|independent of concentration]]. The [[units]] of k depend on the overall order, while the rate is always in M/s.",
+      ko: "rate는 농도에 따라 변하고, k는 농도와 무관하고 온도에만 의존. k의 단위는 전체 차수에 따라 다름." },
+    { id: "dc13-3", ch: 13, topic: "13.5 Mechanisms",
+      q: "Define and compare an intermediate and an activated complex (transition state).", qk: "중간체와 활성화 복합체를 정의하고 비교하시오.",
+      a: "An [[intermediate]] is a species that appears in the mechanism of the reaction (the elementary steps) but [[not in the overall balanced equation]]; it is [[produced in one step and consumed in a later step|formed in one step and consumed in a later step]]. The [[activated complex]] (transition state) is a [[temporary species]] formed by the reactant molecules as a result of the [[collision]] before they form the product. Similarity: neither appears in the overall equation. Difference: an intermediate sits in an energy [[valley]] between two peaks and can sometimes be detected, while the activated complex sits at the [[top of the energy barrier|peak]] and cannot be isolated.",
+      ko: "에너지 도표에서 중간체 = 골짜기, 활성화 복합체 = 봉우리. 둘 다 전체 반응식에는 없다." },
+    { id: "dc13-4", ch: 13, topic: "13.4 Activation energy",
+      q: "Define and compare activation energy and the enthalpy change (ΔH) of a reaction.", qk: "활성화 에너지와 반응 엔탈피를 정의하고 비교하시오.",
+      a: "The [[activation energy]] (Ea) is the [[minimum amount of energy required to initiate a chemical reaction]]; it is measured from the reactants to the top of the barrier ([[activated complex]]). The [[enthalpy change]] (ΔH) is the energy difference between the [[products and the reactants]]. Similarity: both are energy differences read from a potential energy diagram. Difference: Ea is always [[positive]] and controls the [[rate]] (a larger Ea gives a smaller k), whereas ΔH can be [[negative]] (exothermic) or positive (endothermic) and does not determine the rate. For the reverse reaction, Ea(reverse) = Ea(forward) − ΔH.",
+      ko: "Eₐ는 항상 양수이고 속도를 정함. ΔH는 부호가 있고 속도와 무관. 아레니우스: Eₐ↑ → k↓, T↑ → k↑." },
+    { id: "dc13-5", ch: 13, topic: "13.5 Mechanisms",
+      q: "Define and compare the order of a reaction and the molecularity of an elementary step.", qk: "반응 차수와 분자도를 정의하고 비교하시오.",
+      a: "The [[order]] of a reaction is the [[sum of the powers]] to which the reactant concentrations are raised in the rate law; it must be [[determined experimentally]]. The [[molecularity]] of an elementary step is the [[number of molecules reacting]] in that step (unimolecular, bimolecular, termolecular). Similarity: both describe how the rate depends on reactant particles. Difference: the order applies to the overall reaction and [[cannot be predicted from the coefficients|is not given by the coefficients]] of the balanced equation, while for an [[elementary step]] the rate law can be written directly from its coefficients, so its order equals its molecularity.",
+      ko: "전체 반응의 차수는 실험으로만 정함. elementary step에서만 계수 = 차수 = 분자도." },
+    { id: "dc13-6", ch: 13, topic: "13.5 Mechanisms",
+      q: "Define and compare an elementary step and the rate-determining step.", qk: "elementary step과 속도 결정 단계를 정의하고 비교하시오.",
+      a: "[[Elementary steps]] are a series of [[simple reactions]] that represent the progress of the overall reaction at the [[molecular level]]; the sequence of elementary steps that leads to product formation is the [[reaction mechanism]]. The [[rate-determining step]] is the [[slowest]] step in the sequence of steps leading to [[product formation]]. Similarity: the rate-determining step is itself one of the elementary steps. Difference: every step contributes to the overall equation, but only the rate-determining step [[determines the rate law|controls the overall rate]] of the reaction.",
+      ko: "모든 단계를 더하면 전체 반응식, 속도 법칙은 가장 느린 단계가 정함. 그 단계에 중간체가 있으면 빠른 평형으로 바꿔 넣는다." },
+
+    /* ===== 14 Equilibrium ===== */
+    { id: "dc14-1", ch: 14, topic: "14.1 Equilibrium",
+      q: "Define and compare physical equilibrium and chemical equilibrium.", qk: "물리 평형과 화학 평형을 정의하고 비교하시오.",
+      a: "[[Chemical equilibrium]] is achieved when the [[rates of the forward and reverse reactions are equal]] and the [[concentrations of the reactants and products remain constant]]. A [[physical equilibrium]] is an equilibrium between [[two phases of the same substance]], such as H2O(l) ⇌ H2O(g). Similarity: both are [[dynamic]]: the opposing processes continue at equal rates, so there is no net change. Difference: in a physical equilibrium only [[physical changes|phase changes]] occur, while in a chemical equilibrium [[different substances]] are involved (for example N2O4 ⇌ 2NO2).",
+      ko: "둘 다 동적 평형. 물리 평형 = 같은 물질의 상 변화, 화학 평형 = 다른 물질 사이." },
+    { id: "dc14-2", ch: 14, topic: "14.4 Q vs K",
+      q: "Define and compare the reaction quotient Q and the equilibrium constant K.", qk: "반응 지수 Q와 평형 상수 K를 정의하고 비교하시오.",
+      a: "The [[equilibrium constant]] K is the ratio of the equilibrium concentrations of products to reactants, each raised to the power of its [[stoichiometric coefficient]]. The [[reaction quotient]] Qc is calculated by substituting the [[initial concentrations]] of the reactants and products into the [[equilibrium constant expression]]. Similarity: Q and K have the [[same expression|same form]]. Difference: K uses [[equilibrium concentrations]] and is constant at a given temperature, while Q uses concentrations at [[any moment|any time]]. If [[Q < K]], the system proceeds from [[left to right]]; if [[Q > K]], it proceeds from [[right to left]]; if Q = K, the system is at equilibrium.",
+      ko: "식은 같고 넣는 농도가 다름. Q < K → 오른쪽, Q > K → 왼쪽. mol이 아니라 M을 넣는다." },
+    { id: "dc14-3", ch: 14, topic: "14.1 Kc and Kp",
+      q: "Define and compare Kc and KP.", qk: "Kc와 Kp를 정의하고 비교하시오.",
+      a: "[[Kc]] is the equilibrium constant in which the concentrations of the reacting species are expressed in [[molarity]] (moles per liter). [[KP]] is the equilibrium constant in which the concentrations of gaseous species are expressed as [[partial pressures]] (atm). Similarity: both are ratios of products to reactants raised to their coefficients and depend only on [[temperature]]. Difference: they are related by [[KP = Kc(0.0821T)^Δn]], where [[Δn]] = moles of [[gaseous products]] − moles of gaseous reactants. KP = Kc only when [[Δn = 0]].",
+      ko: "P = (n/V)RT = MRT에서 유도. T는 켈빈, Δn에는 기체만 센다." },
+    { id: "dc14-4", ch: 14, topic: "14.1 Equilibrium",
+      q: "Define and compare homogeneous and heterogeneous equilibria.", qk: "균일 평형과 불균일 평형을 정의하고 비교하시오.",
+      a: "A [[homogeneous equilibrium]] applies to reactions in which [[all reacting species are in the same phase]]. A [[heterogeneous equilibrium]] results from a reversible reaction involving reactants and products that are in [[different phases]]. Similarity: both have an equilibrium constant that depends only on temperature. Difference: in a heterogeneous equilibrium the concentrations of [[pure solids]] and [[pure liquids]] are constant, so they are [[not included|left out]] of the equilibrium constant expression (and Δn counts gases only). Example: CaCO3(s) ⇌ CaO(s) + CO2(g), Kc = [CO2].",
+      ko: "불균일 평형은 슬라이드에서 X였지만 수업 문제 22번에서 풀었다. 고체·액체는 식에서 뺀다는 것만 알면 된다." },
+    { id: "dc14-5", ch: 14, topic: "14.3 Kinetics and K",
+      q: "Define and compare the equilibrium constant K and the rate constant k.", qk: "평형 상수 K와 속도 상수 k를 정의하고 비교하시오.",
+      a: "The [[rate constant]] k is a [[constant of proportionality]] between the reaction rate and the concentration of reactant; it tells [[how fast]] a reaction goes. The [[equilibrium constant]] K tells [[how far]] a reaction goes: the ratio of product to reactant concentrations at equilibrium. Similarity: both are constant at a given [[temperature]] and change only when the temperature changes. Relation: for an elementary reaction at equilibrium the forward and reverse rates are equal, so [[K = kf/kr]]. Difference: a large K does not mean a fast reaction; K gives the [[position of equilibrium|extent]], not the [[rate]].",
+      ko: "k = 얼마나 빨리, K = 얼마나 많이. 2년 전 기출(오답률 70%)의 K = k_f/k_r 유도와 연결." },
+    { id: "dc14-6", ch: 14, topic: "14.5 Le Châtelier",
+      q: "Using Le Châtelier's principle, compare the effects of a change in concentration and a change in temperature on an equilibrium and on K.", qk: "농도 변화와 온도 변화가 평형과 K에 주는 영향을 르샤틀리에 원리로 비교하시오.",
+      a: "[[Le Châtelier's principle]]: if an [[external stress]] is applied to a system at equilibrium, the system adjusts in such a way that the stress is [[partially offset]] as the system reaches a [[new equilibrium position]]. A change in [[concentration]] changes [[Q]], so the system shifts until Q = K again, but [[K does not change]]. A change in [[temperature]] changes the value of K: raising the temperature favors the [[endothermic]] direction and lowering it favors the [[exothermic]] direction. Similarity: both are stresses that shift the equilibrium. Difference: [[only a change in temperature can alter the equilibrium constant]].",
+      ko: "농도·압력·부피는 Q만 바꾸고, 온도만 K를 바꾼다. 열을 반응물(흡열) 또는 생성물(발열)처럼 생각." },
+
+    /* ===== 15 Acids and Bases ===== */
+    { id: "dc15-1", ch: 15, topic: "15.1 Brønsted · Lewis",
+      q: "Define and compare Brønsted and Lewis acids and bases.", qk: "브뢴스테드 산·염기와 루이스 산·염기를 정의하고 비교하시오. (선생님 18번)",
+      a: "A [[Brønsted acid]] is a [[proton donor]], and a [[Brønsted base]] is a [[proton acceptor]]. A [[Lewis acid]] is a substance that can [[accept a pair of electrons]], and a [[Lewis base]] is a substance that can [[donate a pair of electrons]]. Similarity: a Brønsted base must have a [[lone pair]] to accept H+, so every Brønsted base is also a Lewis base, and H+ itself is a Lewis acid. Difference: the Brønsted definition needs a [[transfer of a proton|proton transfer]], but the Lewis concept is [[more general than other definitions]] because it includes reactions with [[no proton]]. Example: in NH3 + BF3 → H3N–BF3, no H+ moves, so only the Lewis definition explains it (NH3 = Lewis base, BF3 = Lewis acid).",
+      ko: "선생님 시험 18번 그대로. 브뢴스테드 = H⁺ 주고받기, 루이스 = 전자쌍 주고받기. BF₃ + NH₃는 루이스로만 설명된다." },
+    { id: "dc15-2", ch: 15, topic: "15.1 Brønsted · Lewis",
+      q: "Define and compare Arrhenius and Brønsted acids and bases.", qk: "아레니우스 산·염기와 브뢴스테드 산·염기를 정의하고 비교하시오.",
+      a: "An [[Arrhenius acid]] is a substance that produces [[H+]] in water, and an [[Arrhenius base]] produces [[OH−|OH-]] in water. A [[Brønsted acid]] is a [[proton donor]] and a [[Brønsted base]] is a [[proton acceptor]]. Similarity: both describe the same common acids such as HCl. Difference: the Brønsted definition is [[broader|more general]]; it does not need OH− or even water. For example, [[NH3]] has no OH but is a base because it accepts a proton, and [[water]] can act as an acid or a base ([[amphoteric]]), which the Arrhenius definition cannot explain.",
+      ko: "물과 NH₃는 아레니우스로 설명 못 하고 브뢴스테드로 설명된다 (필기 p.99)." },
+    { id: "dc15-3", ch: 15, topic: "15.4 Strength",
+      q: "Define and compare strong acids and weak acids.", qk: "강산과 약산을 정의하고 비교하시오.",
+      a: "[[Strong acids]] are [[strong electrolytes]] that, for practical purposes, are assumed to [[ionize completely in water]]. [[Weak acids]] ionize only to a [[limited extent in water]]; they are [[weak electrolytes]]. Similarity: both donate H+ to water. Difference: a strong acid solution contains essentially [[no un-ionized acid molecules]], while a weak acid solution at equilibrium contains mostly [[un-ionized HA molecules]] plus a few ions, so only weak acids have a [[Ka]]. Strength is different from [[concentration]]. Example: HCl is strong, HF is weak.",
+      ko: "“신맛이 강하다”가 아니라 ionize completely. 세기(이온화 정도)와 농도는 다른 개념." },
+    { id: "dc15-4", ch: 15, topic: "15.4 Strength",
+      q: "Define and compare strong bases and weak bases.", qk: "강염기와 약염기를 정의하고 비교하시오.",
+      a: "[[Strong bases]] are [[strong electrolytes]] that [[ionize completely in water]]; they are the [[hydroxides]] of [[alkali metals]] and certain [[alkaline earth metals]]. [[Weak bases]], like weak acids, are [[weak electrolytes]]: they accept protons from water only to a limited extent. Similarity: both increase [[OH−|OH-]] in water. Difference: a strong base releases all of its OH− directly (Ba(OH)2 gives [[2 OH−|two OH-]] per formula unit), while a weak base such as [[NH3]] reacts with water in an equilibrium, NH3 + H2O ⇌ NH4+ + OH−, described by [[Kb]].",
+      ko: "Ba(OH)₂는 OH⁻가 2배 (“낚일 수 있으니 조심”). 약염기는 Kb로 계산." },
+    { id: "dc15-5", ch: 15, topic: "15.7 KaKb=Kw",
+      q: "Define and compare Ka and Kb, and state how they are related for a conjugate pair.", qk: "Ka와 Kb를 정의하고 비교하고, 짝산·짝염기 사이의 관계를 쓰시오.",
+      a: "[[Ka]], the [[acid ionization constant]], is the equilibrium constant for the [[ionization of an acid]]: Ka = [H+][A−]/[HA]. [[Kb]], the [[base ionization constant]], is the equilibrium constant for the ionization reaction of a base: Kb = [BH+][OH−]/[B]. Similarity: both measure strength; the larger the constant, the [[stronger]] the acid or base. Relation: for a conjugate acid–base pair, [[KaKb = Kw]] (1.0 × 10^−14 at 25 °C). Difference: because Kw is constant, the [[stronger the acid, the weaker its conjugate base]].",
+      ko: "식 두 개를 더하면 물의 자동 이온화 → K를 곱한다. Kw = 1.0 × 10⁻¹⁴는 외워 둔다." },
+    { id: "dc15-6", ch: 15, topic: "15.1 Brønsted · Lewis",
+      q: "Define and compare a conjugate acid and a conjugate base.", qk: "짝산과 짝염기를 정의하고 비교하시오.",
+      a: "A [[conjugate acid–base pair]] can be defined as an acid and its [[conjugate base]] or a base and its [[conjugate acid]]. The [[conjugate base]] is the species that remains when [[one proton has been removed]] from the acid; the [[conjugate acid]] is the species formed when a base [[gains a proton|accepts a proton]]. Similarity: the two members of a pair differ by [[one proton|one H+]]. Difference: the conjugate acid has one more H+ than its conjugate base. Example: in NH3 + H2O ⇌ NH4+ + OH−, the pairs are NH4+/NH3 and H2O/OH−.",
+      ko: "짝을 1–1, 2–2로 맞춰 쓰기. 바꿔 쓰면 틀린다." },
+    { id: "dc15-7", ch: 15, topic: "15.8 Polyprotic",
+      q: "Define and compare monoprotic and polyprotic (diprotic) acids.", qk: "일양성자산과 다양성자산을 정의하고 비교하시오.",
+      a: "A [[monoprotic acid]] yields [[one hydrogen ion]] per acid molecule upon ionization (e.g. HCl, HF, CH3COOH). A [[diprotic acid]] or [[polyprotic acid]] yields [[more than one hydrogen ion]] per molecule (e.g. H2SO4, H2CO3, H3PO4). Similarity: each ionization step is an equilibrium with its own Ka. Difference: a polyprotic acid ionizes in a [[stepwise]] manner, and [[Ka1 > Ka2 > Ka3|Ka1 ≫ Ka2]], because it is [[harder to remove a proton from a negative ion]]. Therefore almost all of the H+ comes from the [[first step]].",
+      ko: "선생님 “나와용” 단원. 모든 화학종을 물으면 OH⁻도 넣는다. H₂SO₄는 1단계만 강산." },
+    { id: "dc15-8", ch: 15, topic: "15.3 pH",
+      q: "Define and compare pH and pOH.", qk: "pH와 pOH를 정의하고 비교하시오.",
+      a: "[[pH]] is the [[negative logarithm]] of the hydrogen ion concentration: pH = −log[H+]. [[pOH]] is the negative logarithm of the hydroxide ion concentration: pOH = −log[OH−]. Similarity: both are logarithmic scales, so a change of 1 unit means a [[tenfold]] change in concentration. Relation: taking the negative logarithm of Kw gives [[pH + pOH = 14.00]] at [[25 °C|25°C]]. Difference: a [[lower pH]] means a more acidic solution, while a lower pOH means a more basic solution; at 25 °C a neutral solution has pH = pOH = 7.00.",
+      ko: "Kw = [H⁺][OH⁻] = 1.0 × 10⁻¹⁴ 양변에 −log. 순수한 물과 25 °C 두 조건 모두 필요." }
+  ];
+  DC.forEach(c => { c.dc = true; CONCEPTS.push(c); });
+})();
