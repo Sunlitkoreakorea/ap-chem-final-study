@@ -267,6 +267,8 @@ window.initExam = function (A) {
   const starOf = p => STAR[p.num + "|" + p.ch] || STAR[p.num] || "";
   const probsOf = ch => PROBLEMS.filter(p => p.ch === ch && !isOut(p) && (p.pg || p.src === "teacher")).sort((a, b) => (a.pg || 999) - (b.pg || 999));
   const openLists = new Set();
+  const sideOpenP = new Set(A.store.get("apchem.side.plist", []));
+  let lastPid = null;
   // 시각 "19:40–20:50" → 분 (자정 넘으면 +24h)
   const mins = t => { const m = t.match(/(\d{1,2}):(\d{2})/); if (!m) return null; let h = +m[1]; if (h < 6) h += 24; return h * 60 + +m[2]; };
   function nowSlot(day) {
@@ -285,11 +287,15 @@ window.initExam = function (A) {
     const td = today(); let di = PLAN.findIndex(d => d.d === td); if (di < 0) di = PLAN.findIndex(d => d.d > td); if (di < 0) di = PLAN.length - 1;
     const day = PLAN[di], cur = day.d === td ? nowSlot(day) : -1;
     const all = day.items.flatMap((it, i) => it.tasks.map((_, j) => tid(di, i, j))), n = all.filter(x => done[x]).length;
+    if (store.get("apchem.side.plist", null) === null && cur >= 0 && day.items[cur].probs) sideOpenP.add(day.items[cur].probs);   // 처음엔 지금 칸을 펼쳐 둔다
     const rows = day.items.map((it, i) => {
       const t = it.tasks.map((_, j) => done[tid(di, i, j)]), k = t.filter(Boolean).length, fin = t.length ? k === t.length : false;
       let sub = t.length ? `${k}/${t.length}` : "";
       if (it.probs) { const ps = probsOf(it.probs), ok = ps.filter(p => A.probResult(p) === "ok").length; sub = `문제 ${ok}/${ps.length}`; }
-      return `<button type="button" class="srow${i === cur ? " cur" : ""}${fin ? " fin" : ""}" data-jump="slot-${di}-${i}"${it.ch ? ` style="--accent:var(--c${it.ch})"` : ""}><span class="stm">${it.tm.split("–")[0]}</span><span class="sh">${fin ? "✓ " : ""}${it.h}</span><span class="ssub">${sub}</span></button>`;
+      const row = `<button type="button" class="srow${i === cur ? " cur" : ""}${fin ? " fin" : ""}${it.probs ? " has-p" : ""}" ${it.probs ? `data-sp="${it.probs}" aria-expanded="${sideOpenP.has(it.probs)}"` : `data-jump="slot-${di}-${i}"`}${it.ch ? ` style="--accent:var(--c${it.ch})"` : ""}><span class="stm">${it.tm.split("–")[0]}</span><span class="sh">${fin ? "✓ " : ""}${it.h}${it.probs ? ` <span class="caret">${sideOpenP.has(it.probs) ? "▾" : "▸"}</span>` : ""}</span><span class="ssub">${sub}</span></button>`;
+      if (!it.probs || !sideOpenP.has(it.probs)) return row;
+      return row + `<ol class="sp-list">${probsOf(it.probs).map(p => { const st = A.probResult(p), star = starOf(p);
+        return `<li><button type="button" class="spi ${st || "todo"}${p.id === lastPid ? " on" : ""}" data-pid="${p.id}" data-go="${esc(JSON.stringify(["prac", it.probs, "all", "", p.pg ? "pdf" : p.src, p.id]))}"><span class="st">${st === "ok" ? "✓" : st === "bad" ? "✗" : "○"}</span><span class="nm">${esc(p.num)}${star ? ` <span class="star" title="${esc(star)}">★</span>` : ""}</span><span class="pgn">${p.pg ? "p." + p.pg : ""}</span></button></li>`; }).join("")}</ol>`;
     }).join("");
     const pb = CH.map(c => { const ps = probsOf(c), ok = ps.filter(p => A.probResult(p) === "ok").length;
       return `<div class="sp"><span>${c}</span><span class="progress"><i style="width:${ok / ps.length * 100}%;background:var(--c${c})"></i></span><span>${ok}/${ps.length}</span></div>`; }).join("");
@@ -347,7 +353,7 @@ window.initExam = function (A) {
     });
   }
   // 모든 탭에서 보이는 왼쪽 진행 상황 패널
-  const SIDE_KEY = "apchem.side.v2";
+  const SIDE_KEY = "apchem.side.v2", SP_KEY = "apchem.side.plist";
   function refreshSide() { const el = $("#gSide"); if (el) el.innerHTML = renderSide(); }
   function setSide(open) { document.body.classList.toggle("gs-open", open); store.set(SIDE_KEY, open); if (open) refreshSide(); }
   function jump(id) {
@@ -359,6 +365,10 @@ window.initExam = function (A) {
     document.body.insertAdjacentHTML("beforeend", `<aside class="g-side" id="gSide" aria-label="오늘 진행 상황"></aside><button type="button" class="gs-open-btn" data-gs="open">진행 상황 ⟩</button>`);
     document.addEventListener("click", ev => {
       const g = ev.target.closest("[data-gs]"); if (g) { setSide(g.dataset.gs === "open"); return; }
+      const t = ev.target.closest("#gSide [data-sp]");
+      if (t) { const c = +t.dataset.sp; if (sideOpenP.has(c)) sideOpenP.delete(c); else sideOpenP.add(c); store.set(SP_KEY, [...sideOpenP]); refreshSide(); return; }
+      const q = ev.target.closest("#gSide [data-pid]");
+      if (q) { lastPid = q.dataset.pid; go(JSON.parse(q.dataset.go)); refreshSide(); if (window.innerWidth < 760) setSide(false); window.scrollTo(0, 0); return; }
       const j = ev.target.closest("#gSide [data-jump]"); if (j) { jump(j.dataset.jump); return; }
       clearTimeout(initSide.t); initSide.t = setTimeout(refreshSide, 400);   // 문제 채점·카드 표시 뒤 다시 계산
     });

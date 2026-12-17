@@ -631,3 +631,13 @@ details.plist .badge.hw { background: color-mix(in srgb, #f5c518 30%, var(--surf
 .pin-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; margin-bottom: 12px; border-radius: 10px; background: color-mix(in srgb, #f5c518 24%, var(--surface)); font-size: .88rem; font-weight: 600; }
 .pin-bar span { flex: 1 1 auto; }
 .plan-main .slot { scroll-margin-top: 140px; }
+.srow.has-p .caret { color: var(--muted); font-size: .8rem; }
+.sp-list { list-style: none; margin: 2px 0 6px 6px; padding: 0 0 0 8px; border-left: 2px solid var(--line); }
+.spi { display: grid; grid-template-columns: 16px 1fr auto; gap: 6px; align-items: center; width: 100%; text-align: left; background: none; border: 0; border-radius: 6px; padding: 4px 6px; font: inherit; font-size: .8rem; color: var(--text); cursor: pointer; }
+.spi:hover { background: var(--surface-2); }
+.spi.on { background: color-mix(in srgb, var(--c13) 14%, var(--surface)); font-weight: 700; }
+.spi .st { color: var(--muted); font-weight: 700; text-align: center; }
+.spi.ok .st { color: var(--c14); } .spi.bad .st { color: var(--red); }
+.spi.ok .nm { color: var(--muted); }
+.spi .star { color: #d19b00; }
+.spi .pgn { color: var(--muted); font-size: .72rem; }

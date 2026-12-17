@@ -615,7 +615,7 @@
 
   function renderPracList() {
     const list = $("#pList");
-    list.innerHTML = prac.id ? `<div class="pin-bar"><span>계획에서 고른 문제 하나만 보는 중</span><button type="button" class="btn" data-p="unpin">문제 목록 전체 보기</button><button type="button" class="btn" onclick="location.hash='#plan'">계획으로 돌아가기</button></div>` : "";
+    list.innerHTML = prac.id ? `<div class="pin-bar"><span>왼쪽 목록에서 고른 문제 · 채점하면 왼쪽에 ✓/✗가 바로 표시돼요. 다음 문제도 왼쪽에서 누르세요.</span><button type="button" class="btn" data-p="unpin">문제 목록 전체 보기</button></div>` : "";
     if (prac.mode === "gen") {
       if (!prac.genProb) prac.genProb = makeGen();
       if (!prac.genProb) { list.innerHTML = `<div class="empty">이 단원에는 생성할 유형이 없어요.</div>`; }
