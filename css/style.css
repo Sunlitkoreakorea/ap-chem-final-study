@@ -642,3 +642,9 @@ details.plist .badge.hw { background: color-mix(in srgb, #f5c518 30%, var(--surf
 .spi .star { color: #d19b00; }
 .spi .pgn { color: var(--muted); font-size: .72rem; }
 #practiceApp .ko { color: var(--muted); font-size: .9rem; } #practiceApp div.ko { margin-top: 6px; }
+
+.star-btn { margin-left: auto; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font: inherit; font-size: .8rem; font-weight: 600; color: var(--muted); cursor: pointer; white-space: nowrap; }
+.star-btn:hover { border-color: #d19b00; color: #b07f00; }
+.star-btn.on { background: color-mix(in srgb, #f5c518 28%, var(--surface)); border-color: #d19b00; color: var(--text); }
+.ustar { color: #e0a800; }
+.spi .imp { font-size: .66rem; font-weight: 700; color: var(--red); border: 1px solid color-mix(in srgb, var(--red) 40%, transparent); border-radius: 4px; padding: 0 3px; }

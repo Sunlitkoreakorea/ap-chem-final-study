@@ -585,6 +585,7 @@
     if (prac.mode === "wrong") list = list.filter(p => overall(p, getPS(p.id)) === "bad");
     else if (prac.mode === "bank" && prac.state === "todo") list = list.filter(p => overall(p, getPS(p.id)) == null);
     else if (prac.mode === "bank" && prac.state === "bad") list = list.filter(p => overall(p, getPS(p.id)) === "bad");
+    else if (prac.mode === "bank" && prac.state === "star") list = list.filter(p => stars.has(p.id));
     else if (prac.mode === "bank" && prac.state === "ok") list = list.filter(p => overall(p, getPS(p.id)) === "ok");
     if (prac.mode === "bank" && prac.order) { const pos = new Map(prac.order.map((id, i) => [id, i])); list = list.slice().sort((a, b) => pos.get(a.id) - pos.get(b.id)); }
     return list;
@@ -600,7 +601,7 @@
       html += `<div class="grp"><label class="lbl" for="sSel">출처</label><select id="sSel" class="search" style="flex:none;max-width:none">${[["pdf", "PPT 문제 (슬라이드 순서)"], ["teacher", "선생님 기출형"], ["book", "PPT 중 교재 예제·연습문제"], ["hw", "PPT 중 숙제(HW)"], ["ap", "PPT 중 AP 문제"], ["concept", "추가 연습 (PPT 밖)"], ["all", "전체 (추가 연습 포함)"]].map(([k, l]) => `<option value="${k}"${prac.src === k ? " selected" : ""}>${l}</option>`).join("")}</select></div>
         <div class="grp"><label class="lbl" for="lvSel">난이도</label><select id="lvSel" class="search" style="flex:none;max-width:none">${[["all", "전체"], ["1", "●○○"], ["2", "●●○ 이상"]].map(([k, l]) => `<option value="${k}"${prac.lv === k ? " selected" : ""}>${l}</option>`).join("")}</select></div>
         <div class="grp"><label class="lbl" for="pNum">번호</label><input id="pNum" class="search numsearch" type="search" inputmode="text" autocomplete="off" spellcheck="false" placeholder="예: 13.16 · Ex 14.9 · AP 6" value="${esc(prac.q)}"></div>
-        ${prac.mode === "bank" ? `<div class="grp"><label class="lbl" for="stSel">상태</label><select id="stSel" class="search" style="flex:none;max-width:none">${[["all", "전체"], ["todo", "안 푼 문제"], ["bad", "틀린 문제"], ["ok", "푼 문제"]].map(([k, l]) => `<option value="${k}"${prac.state === k ? " selected" : ""}>${l}</option>`).join("")}</select></div>
+        ${prac.mode === "bank" ? `<div class="grp"><label class="lbl" for="stSel">상태</label><select id="stSel" class="search" style="flex:none;max-width:none">${[["all", "전체"], ["star", "★ 별표한 문제"], ["todo", "안 푼 문제"], ["bad", "틀린 문제"], ["ok", "푼 문제"]].map(([k, l]) => `<option value="${k}"${prac.state === k ? " selected" : ""}>${l}</option>`).join("")}</select></div>
         <span class="spacer"></span><button type="button" class="btn" data-p="${prac.order ? "unshuffle" : "shuffle"}">${prac.order ? "순서대로" : "섞기"}</button>` : ""}`;
     }
     html += `<label class="switch" style="margin-left:auto"><input type="checkbox" id="pShowOut"${prac.showOut ? " checked" : ""}> 범위 밖 문제 포함</label></div>`;
@@ -668,6 +669,8 @@
   }
 
   function pracClick(e) {
+    const sb = e.target.closest("[data-star]");
+    if (sb) { toggleStar(sb.dataset.star); if (prac.state === "star") renderPracList(); return; }
     const t = e.target.closest("[data-p]");
     if (t) {
       const a = t.dataset.p;
@@ -727,13 +730,21 @@
     return card;
   }
 
+  const STAR_KEY = "apchem.star.v1";
+  const stars = new Set(store.get(STAR_KEY, []));
+  const starBtn = id => `<button type="button" class="star-btn${stars.has(id) ? " on" : ""}" data-star="${id}" aria-pressed="${stars.has(id)}" title="별표 (다시 볼 문제)">${stars.has(id) ? "★ 별표됨" : "☆ 별표"}</button>`;
+  function toggleStar(id) {
+    if (stars.has(id)) stars.delete(id); else stars.add(id);
+    store.set(STAR_KEY, [...stars]);
+    $$(`[data-star="${id}"]`).forEach(b => { b.outerHTML = starBtn(id); });
+  }
   function problemCard(p, opt) {
     const persist = opt.persist;
     const ps = persist ? getPS(p.id) : (p._ps || (p._ps = { parts: [], seen: false }));
     const card = document.createElement("article");
     card.className = `prob c${p.ch}`;
     card.dataset.id = p.id;
-    card.innerHTML = `<div class="prob-head">${probHead(p, persist)}<span class="state"></span></div>
+    card.innerHTML = `<div class="prob-head">${probHead(p, persist)}${persist ? starBtn(p.id) : ""}<span class="state"></span></div>
       <div class="stem">${p.stem}</div>
       ${p.parts.map((pt, i) => partHTML(pt, i)).join("")}
       <div class="prob-actions"><button type="button" class="btn" data-a="sol">풀이 보기</button><button type="button" class="btn" data-a="reset">다시 풀기</button>${opt.persist ? "" : '<button type="button" class="btn btn-primary hide" data-a="next">다음 문제 ▸</button>'}</div>
@@ -858,6 +869,7 @@
     $, $$, esc, store, renderMath, shuffle, isOut, fmtVal, answerHTML, setStatus,
     memState: id => memStatus[id],
     probResult: p => probState[p.id] ? overall(p, probState[p.id]) : null,
+    isStar: id => stars.has(id), starIds: () => [...stars],
     markProblem(id, r) {
       const p = PROBLEMS.find(x => x.id === id);
       probState[id] = { parts: p.parts.map(() => ({ r, miss: r === "ok" ? 0 : 1 })), seen: true };

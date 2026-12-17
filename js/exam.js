@@ -279,9 +279,15 @@ window.initExam = function (A) {
   function probList(ch, open) {
     const ps = probsOf(ch), r = ps.map(p => A.probResult(p));
     const ok = r.filter(x => x === "ok").length, bad = r.filter(x => x === "bad").length;
-    return `<details class="plist" data-pl="${ch}"${open ? " open" : ""}><summary>풀 문제 ${ps.length}개 · <b class="ok">맞힘 ${ok}</b> · <b class="bad">틀림 ${bad}</b> · 남음 ${ps.length - ok - bad} <span class="muted">(★ 먼저)</span></summary>
+    return `<details class="plist" data-pl="${ch}"${open ? " open" : ""}><summary>풀 문제 ${ps.length}개 · <b class="ok">맞힘 ${ok}</b> · <b class="bad">틀림 ${bad}</b> · 남음 ${ps.length - ok - bad} <span class="muted">(‘중요’ 먼저)</span></summary>
       <ol>${ps.map((p, i) => { const st = r[i], star = starOf(p);
-        return `<li class="${st || "todo"}${star ? " star" : ""}"><span class="st">${st === "ok" ? "✓" : st === "bad" ? "✗" : "○"}</span><span class="nm"><b>${esc(p.num)}</b>${star ? ` <span class="badge hw">★ ${esc(star)}</span>` : ""}<span class="muted">${esc(p.topic)}${p.pg ? ` · p.${p.pg}` : ""}</span></span><button type="button" class="btn go" ${goAttr(["prac", ch, "all", "", p.pg ? "pdf" : p.src, p.id])}>풀기</button></li>`; }).join("")}</ol></details>`;
+        return `<li class="${st || "todo"}${star ? " star" : ""}"><span class="st">${st === "ok" ? "✓" : st === "bad" ? "✗" : "○"}</span><span class="nm"><b>${esc(p.num)}</b>${A.isStar(p.id) ? ' <span class="ustar">★</span>' : ""}${star ? ` <span class="badge hw">중요 · ${esc(star)}</span>` : ""}<span class="muted">${esc(p.topic)}${p.pg ? ` · p.${p.pg}` : ""}</span></span><button type="button" class="btn go" ${goAttr(["prac", ch, "all", "", p.pg ? "pdf" : p.src, p.id])}>풀기</button></li>`; }).join("")}</ol></details>`;
+  }
+  function starSec() {
+    const ids = A.starIds(), ps = PROBLEMS.filter(p => ids.includes(p.id));
+    if (!ps.length) return `<h4 style="margin-top:12px">★ 별표한 문제</h4><p class="muted" style="font-size:.76rem;margin:0">문제 오른쪽 위 ‘☆ 별표’를 누르면 여기 모여요.</p>`;
+    return `<h4 style="margin-top:12px">★ 별표한 문제 ${ps.length}개</h4><ol class="sp-list">${ps.map(p => { const st = A.probResult(p);
+      return `<li><button type="button" class="spi ${st || "todo"}${p.id === lastPid ? " on" : ""}" data-pid="${p.id}" data-go="${esc(JSON.stringify(["prac", p.ch, "all", "", p.pg ? "pdf" : p.src, p.id]))}"><span class="st">${st === "ok" ? "✓" : st === "bad" ? "✗" : "○"}</span><span class="nm">${p.ch} · ${esc(p.num || p.id)}</span><span class="pgn">${p.pg ? "p." + p.pg : ""}</span></button></li>`; }).join("")}</ol>`;
   }
   function renderSide() {
     const td = today(); let di = PLAN.findIndex(d => d.d === td); if (di < 0) di = PLAN.findIndex(d => d.d > td); if (di < 0) di = PLAN.length - 1;
@@ -295,13 +301,13 @@ window.initExam = function (A) {
       const row = `<button type="button" class="srow${i === cur ? " cur" : ""}${fin ? " fin" : ""}${it.probs ? " has-p" : ""}" ${it.probs ? `data-sp="${it.probs}" aria-expanded="${sideOpenP.has(it.probs)}"` : `data-jump="slot-${di}-${i}"`}${it.ch ? ` style="--accent:var(--c${it.ch})"` : ""}><span class="stm">${it.tm.split("–")[0]}</span><span class="sh">${fin ? "✓ " : ""}${it.h}${it.probs ? ` <span class="caret">${sideOpenP.has(it.probs) ? "▾" : "▸"}</span>` : ""}</span><span class="ssub">${sub}</span></button>`;
       if (!it.probs || !sideOpenP.has(it.probs)) return row;
       return row + `<ol class="sp-list">${probsOf(it.probs).map(p => { const st = A.probResult(p), star = starOf(p);
-        return `<li><button type="button" class="spi ${st || "todo"}${p.id === lastPid ? " on" : ""}" data-pid="${p.id}" data-go="${esc(JSON.stringify(["prac", it.probs, "all", "", p.pg ? "pdf" : p.src, p.id]))}"><span class="st">${st === "ok" ? "✓" : st === "bad" ? "✗" : "○"}</span><span class="nm">${esc(p.num)}${star ? ` <span class="star" title="${esc(star)}">★</span>` : ""}</span><span class="pgn">${p.pg ? "p." + p.pg : ""}</span></button></li>`; }).join("")}</ol>`;
+        return `<li><button type="button" class="spi ${st || "todo"}${p.id === lastPid ? " on" : ""}" data-pid="${p.id}" data-go="${esc(JSON.stringify(["prac", it.probs, "all", "", p.pg ? "pdf" : p.src, p.id]))}"><span class="st">${st === "ok" ? "✓" : st === "bad" ? "✗" : "○"}</span><span class="nm">${A.isStar(p.id) ? '<span class="ustar" title="내 별표">★</span> ' : ""}${esc(p.num)}${star ? ` <span class="imp" title="${esc(star)}">중요</span>` : ""}</span><span class="pgn">${p.pg ? "p." + p.pg : ""}</span></button></li>`; }).join("")}</ol>`;
     }).join("");
     const pb = CH.map(c => { const ps = probsOf(c), ok = ps.filter(p => A.probResult(p) === "ok").length;
       return `<div class="sp"><span>${c}</span><span class="progress"><i style="width:${ok / ps.length * 100}%;background:var(--c${c})"></i></span><span>${ok}/${ps.length}</span></div>`; }).join("");
     return `<div class="card"><div class="gs-head"><h4>${+day.d.slice(5, 7)}/${+day.d.slice(8)} ${day.t} 진행 상황</h4><button type="button" class="gs-x" data-gs="close" aria-label="진행 상황 닫기">⟨ 접기</button></div>
       <div class="sp big"><span class="progress"><i style="width:${all.length ? n / all.length * 100 : 0}%"></i></span><span>${n}/${all.length}</span></div>
-      <div class="srows">${rows}</div><h4 style="margin-top:12px">문제 맞힌 수 (PPT + 선생님)</h4>${pb}</div>`;
+      <div class="srows">${rows}</div>${starSec()}<h4 style="margin-top:12px">문제 맞힌 수 (PPT + 선생님)</h4>${pb}</div>`;
   }
   function renderPlan() {
     const td = today(), days = Math.round((new Date(2026, 11, 18) - new Date(new Date().toDateString())) / 864e5);
