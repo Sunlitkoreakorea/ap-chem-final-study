@@ -647,4 +647,5 @@ details.plist .badge.hw { background: color-mix(in srgb, #f5c518 30%, var(--surf
 .star-btn:hover { border-color: #d19b00; color: #b07f00; }
 .star-btn.on { background: color-mix(in srgb, #f5c518 28%, var(--surface)); border-color: #d19b00; color: var(--text); }
 .ustar { color: #e0a800; }
+.gs-copy { width: 100%; margin-top: 12px; font-size: .82rem; }
 .spi .imp { font-size: .66rem; font-weight: 700; color: var(--red); border: 1px solid color-mix(in srgb, var(--red) 40%, transparent); border-radius: 4px; padding: 0 3px; }

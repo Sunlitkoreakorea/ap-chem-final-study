@@ -307,7 +307,7 @@ window.initExam = function (A) {
       return `<div class="sp"><span>${c}</span><span class="progress"><i style="width:${ok / ps.length * 100}%;background:var(--c${c})"></i></span><span>${ok}/${ps.length}</span></div>`; }).join("");
     return `<div class="card"><div class="gs-head"><h4>${+day.d.slice(5, 7)}/${+day.d.slice(8)} ${day.t} 진행 상황</h4><button type="button" class="gs-x" data-gs="close" aria-label="진행 상황 닫기">⟨ 접기</button></div>
       <div class="sp big"><span class="progress"><i style="width:${all.length ? n / all.length * 100 : 0}%"></i></span><span>${n}/${all.length}</span></div>
-      <div class="srows">${rows}</div>${starSec()}<h4 style="margin-top:12px">문제 맞힌 수 (PPT + 선생님)</h4>${pb}</div>`;
+      <div class="srows">${rows}</div>${starSec()}<h4 style="margin-top:12px">문제 맞힌 수 (PPT + 선생님)</h4>${pb}<button type="button" class="btn gs-copy" data-gs-copy>📋 오답·별표 기록 복사</button><p class="muted gs-copy-msg" style="font-size:.74rem;margin:4px 0 0">Claude 채팅에 붙여 넣으면 오답 분석을 해 줘요.</p></div>`;
   }
   function renderPlan() {
     const td = today(), days = Math.round((new Date(2026, 11, 18) - new Date(new Date().toDateString())) / 864e5);
@@ -367,10 +367,26 @@ window.initExam = function (A) {
     if (location.hash !== "#plan") { location.hash = "#plan"; setTimeout(doIt, 80); } else doIt();
     if (window.innerWidth < 760) setSide(false);
   }
+  function copyRecord() {
+    const ps = store.get("apchem.prob.v1", {}), mem = store.get("apchem.mem.v1", {});
+    const wrong = PROBLEMS.filter(p => A.probResult(p) === "bad").map(p => p.id);
+    const rec = { t: new Date().toISOString(), wrong, stars: A.starIds(),
+      ok: PROBLEMS.filter(p => A.probResult(p) === "ok").map(p => p.id),
+      wrongDetail: Object.fromEntries(wrong.map(id => [id, ps[id]])),
+      cardsUnsure: Object.keys(mem).filter(k => mem[k] === "unsure"), cardsKnown: Object.keys(mem).filter(k => mem[k] === "known").length,
+      essayBad: Object.keys(ess).filter(k => ess[k] && ess[k].st === "bad"), essayOk: Object.keys(ess).filter(k => ess[k] && ess[k].st === "ok").length };
+    const txt = "APCHEM-RECORD " + JSON.stringify(rec);
+    const msg = $(".gs-copy-msg");
+    const done = ok => { if (msg) msg.textContent = ok ? `복사됐어요 (틀린 문제 ${wrong.length}, 별표 ${rec.stars.length}, 헷갈려요 카드 ${rec.cardsUnsure.length}). Claude 채팅에 붙여 넣으세요.` : "복사가 막혔어요. 아래 칸의 글을 전부 복사해 붙여 넣으세요."; };
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => done(true), () => {
+      done(false); const ta = document.createElement("textarea"); ta.value = txt; ta.style.cssText = "width:100%;height:80px;font-size:10px"; $(".gs-copy-msg").after(ta); ta.select();
+    });
+  }
   function initSide() {
     document.body.insertAdjacentHTML("beforeend", `<aside class="g-side" id="gSide" aria-label="오늘 진행 상황"></aside><button type="button" class="gs-open-btn" data-gs="open">진행 상황 ⟩</button>`);
     document.addEventListener("click", ev => {
       const g = ev.target.closest("[data-gs]"); if (g) { setSide(g.dataset.gs === "open"); return; }
+      if (ev.target.closest("[data-gs-copy]")) { copyRecord(); return; }
       const t = ev.target.closest("#gSide [data-sp]");
       if (t) { const c = +t.dataset.sp; if (sideOpenP.has(c)) sideOpenP.delete(c); else sideOpenP.add(c); store.set(SP_KEY, [...sideOpenP]); refreshSide(); return; }
       const q = ev.target.closest("#gSide [data-pid]");
