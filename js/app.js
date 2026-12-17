@@ -71,6 +71,7 @@
       if (name === "write") exam.initWrite();
     } else if (name === "write") exam.showWrite();
     if (name === "plan") exam.showPlan();   // 진행 막대를 열 때마다 새로 계산
+    if (!inited.side) { inited.side = true; exam.initSide(); } else exam.refreshSide();
   }
   function route() {
     const h = decodeURIComponent(location.hash.slice(1));

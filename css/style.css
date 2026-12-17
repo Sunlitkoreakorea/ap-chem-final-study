@@ -591,13 +591,20 @@ html:not([data-ko="on"]) :is(#memorizeApp, #writeApp, .callout.def) :is(.ko, .ko
 .callout.terms li > .ko { display: block; }
 
 /* 계획 탭: 왼쪽 진행 상황 + 문제 목록 */
-.plan-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 22px; align-items: start; }
-.plan-side { position: sticky; top: 150px; max-height: calc(100vh - 170px); overflow-y: auto; }
-.plan-side .card { padding: 14px; }
-.plan-side h4 { margin: 0 0 8px; font-size: .9rem; }
-.plan-side .sp { display: grid; grid-template-columns: 22px 1fr auto; gap: 6px; align-items: center; font-size: .8rem; margin: 4px 0; }
-.plan-side .sp.big { grid-template-columns: 1fr auto; font-weight: 700; margin-bottom: 10px; }
-.plan-side .sp .progress i { background: var(--c14); }
+.plan-layout { display: block; }
+.g-side { position: fixed; left: 12px; top: 118px; width: 256px; max-height: calc(100vh - 130px); overflow-y: auto; z-index: 25; display: none; }
+body.gs-open .g-side { display: block; }
+.g-side .card { padding: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
+.g-side h4 { margin: 0 0 8px; font-size: .9rem; }
+.g-side .sp { display: grid; grid-template-columns: 22px 1fr auto; gap: 6px; align-items: center; font-size: .8rem; margin: 4px 0; }
+.g-side .sp.big { grid-template-columns: 1fr auto; font-weight: 700; margin-bottom: 10px; }
+.g-side .sp .progress i { background: var(--c14); }
+.gs-head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.gs-x { background: none; border: 0; color: var(--muted); font: inherit; font-size: .75rem; cursor: pointer; padding: 2px 4px; }
+.gs-open-btn { position: fixed; left: 0; top: 140px; z-index: 25; writing-mode: vertical-rl; padding: 12px 6px; border: 1px solid var(--line); border-left: 0; border-radius: 0 10px 10px 0; background: var(--surface); color: var(--text); font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+body.gs-open .gs-open-btn { display: none; }
+@media (min-width: 1100px) { body.gs-open main, body.gs-open footer.site-footer { margin-left: 284px; margin-right: 16px; } }
+@media (max-width: 1099px) { .g-side { left: 8px; right: 8px; width: auto; max-width: 320px; } }
 .srows { display: flex; flex-direction: column; gap: 2px; }
 .srow { display: grid; grid-template-columns: 42px 1fr; grid-template-rows: auto auto; text-align: left; background: none; border: 0; border-left: 3px solid var(--accent, var(--line)); border-radius: 0 6px 6px 0; padding: 5px 8px; cursor: pointer; color: var(--text); font: inherit; }
 .srow:hover { background: var(--surface-2); }
@@ -622,8 +629,4 @@ details.plist li .nm .muted { font-size: .78rem; width: 100%; }
 details.plist .badge.hw { background: color-mix(in srgb, #f5c518 30%, var(--surface)); color: var(--text); font-size: .7rem; padding: 1px 6px; border-radius: 5px; font-weight: 600; }
 .pin-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; margin-bottom: 12px; border-radius: 10px; background: color-mix(in srgb, #f5c518 24%, var(--surface)); font-size: .88rem; font-weight: 600; }
 .pin-bar span { flex: 1 1 auto; }
-@media (max-width: 900px) {
-  .plan-layout { grid-template-columns: 1fr; }
-  .plan-side { position: static; max-height: none; }
-}
 .plan-main .slot { scroll-margin-top: 140px; }

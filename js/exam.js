@@ -292,7 +292,7 @@ window.initExam = function (A) {
     }).join("");
     const pb = CH.map(c => { const ps = probsOf(c), ok = ps.filter(p => A.probResult(p) === "ok").length;
       return `<div class="sp"><span>${c}</span><span class="progress"><i style="width:${ok / ps.length * 100}%;background:var(--c${c})"></i></span><span>${ok}/${ps.length}</span></div>`; }).join("");
-    return `<div class="card"><h4>${+day.d.slice(5, 7)}/${+day.d.slice(8)} ${day.t} 진행 상황</h4>
+    return `<div class="card"><div class="gs-head"><h4>${+day.d.slice(5, 7)}/${+day.d.slice(8)} ${day.t} 진행 상황</h4><button type="button" class="gs-x" data-gs="close" aria-label="진행 상황 닫기">⟨ 접기</button></div>
       <div class="sp big"><span class="progress"><i style="width:${all.length ? n / all.length * 100 : 0}%"></i></span><span>${n}/${all.length}</span></div>
       <div class="srows">${rows}</div><h4 style="margin-top:12px">문제 맞힌 수 (PPT + 선생님)</h4>${pb}</div>`;
   }
@@ -300,7 +300,7 @@ window.initExam = function (A) {
     const td = today(), days = Math.round((new Date(2026, 11, 18) - new Date(new Date().toDateString())) / 864e5);
     const dday = days > 0 ? `시험까지 ${days}일` : days === 0 ? "오늘 10:10 시험" : "시험이 끝났어요";
     const td0 = today();
-    $("#planApp").innerHTML = `<div class="plan-layout"><aside class="plan-side" id="planSide">${renderSide()}</aside><div class="plan-main">
+    $("#planApp").innerHTML = `<div class="plan-layout"><div class="plan-main">
       <div class="hero" style="padding-top:0"><h1>${dday}</h1><p>선생님이 개념 설명을 중요하게 보셔서, 개념 카드 80개를 네 번 나눠 외우는 계획이에요. 목표는 90점대, 세 단원의 막대를 모두 채우는 거예요.</p></div>
       <div class="scope-grid">${CH.map(c => `<div class="card scope-card c${c}"><h3><span>${c}</span> ${CHN[c]}</h3>
         ${progress(c).map(([l, n, t, g]) => `<button type="button" class="pbar" ${goAttr(g)}><span>${l}</span><span class="progress"><i style="width:${n / t * 100}%;background:var(--c${c})"></i></span><span>${n}/${t}</span></button>`).join("")}</div>`).join("")}</div>
@@ -333,8 +333,6 @@ window.initExam = function (A) {
   function initPlan() {
     const root = $("#planApp");
     root.addEventListener("click", ev => {
-      const j = ev.target.closest("[data-jump]");
-      if (j) { const el = document.getElementById(j.dataset.jump); if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); const d = el.querySelector("details.plist"); if (d) d.open = true; } return; }
       const b = ev.target.closest("[data-go]"); if (b) go(JSON.parse(b.dataset.go));
     });
     root.addEventListener("toggle", ev => { const d = ev.target; if (d.dataset && d.dataset.pl) { if (d.open) openLists.add(+d.dataset.pl); else openLists.delete(+d.dataset.pl); } }, true);
@@ -344,8 +342,28 @@ window.initExam = function (A) {
       store.set(PLAN_KEY, done);
       const bx = $$("[data-task]", ev.target.closest(".day"));
       $("[data-day]", ev.target.closest(".day")).textContent = `${bx.filter(b => b.checked).length} / ${bx.length}`;
-      $("#planSide").innerHTML = renderSide();
+      refreshSide();
     });
   }
-  return { initPlan, initWrite, showPlan: renderPlan, showWrite: renderWrite };
+  // 모든 탭에서 보이는 왼쪽 진행 상황 패널
+  const SIDE_KEY = "apchem.side.open";
+  function refreshSide() { const el = $("#gSide"); if (el) el.innerHTML = renderSide(); }
+  function setSide(open) { document.body.classList.toggle("gs-open", open); store.set(SIDE_KEY, open); if (open) refreshSide(); }
+  function jump(id) {
+    const doIt = () => { const el = document.getElementById(id); if (!el) return; const d = el.querySelector("details.plist"); if (d) { d.open = true; openLists.add(+d.dataset.pl); } el.scrollIntoView({ behavior: "smooth", block: "start" }); };
+    if (location.hash !== "#plan") { location.hash = "#plan"; setTimeout(doIt, 80); } else doIt();
+    if (window.innerWidth < 1100) setSide(false);
+  }
+  function initSide() {
+    document.body.insertAdjacentHTML("beforeend", `<aside class="g-side" id="gSide" aria-label="오늘 진행 상황"></aside><button type="button" class="gs-open-btn" data-gs="open">진행 상황 ⟩</button>`);
+    document.addEventListener("click", ev => {
+      const g = ev.target.closest("[data-gs]"); if (g) { setSide(g.dataset.gs === "open"); return; }
+      const j = ev.target.closest("#gSide [data-jump]"); if (j) { jump(j.dataset.jump); return; }
+      clearTimeout(initSide.t); initSide.t = setTimeout(refreshSide, 400);   // 문제 채점·카드 표시 뒤 다시 계산
+    });
+    document.addEventListener("change", () => { clearTimeout(initSide.t); initSide.t = setTimeout(refreshSide, 400); });
+    setInterval(refreshSide, 60000);                                           // ‘지금’ 칸 갱신
+    setSide(store.get(SIDE_KEY, window.innerWidth >= 1100));
+  }
+  return { initPlan, initWrite, initSide, refreshSide, showPlan: renderPlan, showWrite: renderWrite };
 };
