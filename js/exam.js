@@ -233,12 +233,12 @@ window.initExam = function (A) {
     ] },
     { d: "2026-12-17", t: "목요일", s: "19:00 시작 · 정의 암기를 문제 사이사이에 4번, 02:00쯤 잠자기", items: [
       { tm: "19:00–19:40", h: "정의 1회차", tasks: [["노란색(원본 핵심) 19개를 영어로 소리 내 읽고, 가리고 써 보기. 틀린 것 표시 (핵심 정리 PDF 1쪽)", ["study", 13]], ["플래시카드로 확인, 모르면 ‘헷갈려요’", ["mem", "all", "flash"]]] },
-      { tm: "19:40–20:50", h: "13단원 문제", ch: 13, tasks: [["초기 속도 표 → 차수·k·rate부터", ["prac", 13, "all", "Ex 13.3, 13.13"]], ["0차 반응, 아레니우스(오답률 80 %), AP 1 (d) 메커니즘 고르기", ["study", "s13-4"]], ["PPT 문제 14개 슬라이드 순서대로 (남으면 Home-work! 도장 먼저)", ["prac", 13, "all"]]] },
+      { tm: "19:40–20:50", h: "13단원 문제", ch: 13, probs: 13, tasks: [["초기 속도 표 → 차수·k·rate부터", ["prac", 13, "all", "Ex 13.3, 13.13"]], ["0차 반응, 아레니우스(오답률 80 %), AP 1 (d) 메커니즘 고르기", ["study", "s13-4"]], ["PPT 문제 14개 슬라이드 순서대로 (남으면 Home-work! 도장 먼저)", ["prac", 13, "all"]]] },
       { tm: "20:50–21:00", h: "휴식", tasks: [] },
-      { tm: "21:00–22:10", h: "14단원 문제", ch: 14, tasks: [["14.25 해리 ICE (2년 전 변형 출제)", ["prac", 14, "all", "14.25"]], ["Kc ↔ Kp, Q vs K (HI 54.3), K = k_f/k_r 2단계", ["write", 14]], ["PPT 문제 14개 슬라이드 순서대로", ["prac", 14, "all"]]] },
+      { tm: "21:00–22:10", h: "14단원 문제", ch: 14, probs: 14, tasks: [["14.25 해리 ICE (2년 전 변형 출제)", ["prac", 14, "all", "14.25"]], ["Kc ↔ Kp, Q vs K (HI 54.3), K = k_f/k_r 2단계", ["write", 14]], ["PPT 문제 14개 슬라이드 순서대로", ["prac", 14, "all"]]] },
       { tm: "22:10–22:40", h: "Define & compare 1회차", tasks: [["13·14단원 12쌍의 Difference 문장을 안 보고 영어로 쓰기 (핵심 정리 PDF 2쪽)", ["mem", "all", "write", "all", "dc"]]] },
       { tm: "22:40–22:50", h: "휴식 · 간식", tasks: [] },
-      { tm: "22:50–00:20", h: "15단원 문제 + 선생님 기출형", ch: 15, tasks: [["약산 ICE와 5 % 규칙 15.44, 15.56", ["prac", 15, "all", "15.44, 15.56, 15.65"]], ["Ex 15.11과 옥살산 Practice (모든 화학종, OH⁻까지)", ["prac", 15, "all", "Ex 15.11, Practice Exercise (Ex 15.11"]], ["선생님 기출형 19·21번", ["prac", 15, "all", "", "teacher"]], ["PPT 문제 18개 나머지", ["prac", 15, "all"]]] },
+      { tm: "22:50–00:20", h: "15단원 문제 + 선생님 기출형", ch: 15, probs: 15, tasks: [["약산 ICE와 5 % 규칙 15.44, 15.56", ["prac", 15, "all", "15.44, 15.56, 15.65"]], ["Ex 15.11과 옥살산 Practice (모든 화학종, OH⁻까지)", ["prac", 15, "all", "Ex 15.11, Practice Exercise (Ex 15.11"]], ["선생님 기출형 19·21번", ["prac", 15, "all", "", "teacher"]], ["PPT 문제 18개 나머지", ["prac", 15, "all"]]] },
       { tm: "00:20–00:50", h: "예상 문제 19·20·21형", tasks: [["답 가리고 하나씩: CH₃COOH 10배 희석 pH와 % 이온화 / pH 3.00 만들 HCl 부피 / 0.10 M H₂CO₃ 모든 화학종", null]] },
       { tm: "00:50–01:30", h: "정의 2회차", tasks: [["정의 54개 전부, 틀린 건 따로 종이에 적기", ["mem", "all", "write"]], ["15단원 Define & compare 8쌍", ["mem", 15, "write", "all", "dc"]]] },
       { tm: "01:30–01:50", h: "그림 따라 그리기", tasks: [["모범 그림 15개를 손으로 빠르게. 축 이름·화살표 방향까지", ["write", "all", "all"]]] },
@@ -260,10 +260,47 @@ window.initExam = function (A) {
   }
   const goAttr = g => `data-go="${esc(JSON.stringify(g))}"`;
 
+  const STAR = { "Ex 13.3": "초기 속도", "13.13": "초기 속도", "Ex 13.8": "아레니우스 · HW", "13.40": "아레니우스 80 %", "Ex 13.9": "HW", "Ex 13.10": "HW", "AP 1": "메커니즘 기출형",
+    "본문 예제 (HI)": "54.3 · Q vs K", "Ex 14.9": "HW", "14.25": "2년 전 변형 출제", "Review of Concepts|14": "K = kf/kr",
+    "15.44": "주요 유형", "15.56": "주요 유형", "15.65": "다양성자산", "Ex 15.11": "“나와용”", "Practice Exercise (Ex 15.11 뒤)": "HW", "선생님 19번": "기출", "선생님 21번": "기출" };
+  const starOf = p => STAR[p.num + "|" + p.ch] || STAR[p.num] || "";
+  const probsOf = ch => PROBLEMS.filter(p => p.ch === ch && !isOut(p) && (p.pg || p.src === "teacher")).sort((a, b) => (a.pg || 999) - (b.pg || 999));
+  const openLists = new Set();
+  // 시각 "19:40–20:50" → 분 (자정 넘으면 +24h)
+  const mins = t => { const m = t.match(/(\d{1,2}):(\d{2})/); if (!m) return null; let h = +m[1]; if (h < 6) h += 24; return h * 60 + +m[2]; };
+  function nowSlot(day) {
+    let n = new Date().getHours() * 60 + new Date().getMinutes(); if (n < 360) n += 1440;
+    let cur = -1; day.items.forEach((it, i) => { const m = mins(it.tm); if (m != null && m <= n) cur = i; });
+    return cur;
+  }
+  function probList(ch, open) {
+    const ps = probsOf(ch), r = ps.map(p => A.probResult(p));
+    const ok = r.filter(x => x === "ok").length, bad = r.filter(x => x === "bad").length;
+    return `<details class="plist" data-pl="${ch}"${open ? " open" : ""}><summary>풀 문제 ${ps.length}개 · <b class="ok">맞힘 ${ok}</b> · <b class="bad">틀림 ${bad}</b> · 남음 ${ps.length - ok - bad} <span class="muted">(★ 먼저)</span></summary>
+      <ol>${ps.map((p, i) => { const st = r[i], star = starOf(p);
+        return `<li class="${st || "todo"}${star ? " star" : ""}"><span class="st">${st === "ok" ? "✓" : st === "bad" ? "✗" : "○"}</span><span class="nm"><b>${esc(p.num)}</b>${star ? ` <span class="badge hw">★ ${esc(star)}</span>` : ""}<span class="muted">${esc(p.topic)}${p.pg ? ` · p.${p.pg}` : ""}</span></span><button type="button" class="btn go" ${goAttr(["prac", ch, "all", "", p.pg ? "pdf" : p.src, p.id])}>풀기</button></li>`; }).join("")}</ol></details>`;
+  }
+  function renderSide() {
+    const td = today(); let di = PLAN.findIndex(d => d.d === td); if (di < 0) di = PLAN.findIndex(d => d.d > td); if (di < 0) di = PLAN.length - 1;
+    const day = PLAN[di], cur = day.d === td ? nowSlot(day) : -1;
+    const all = day.items.flatMap((it, i) => it.tasks.map((_, j) => tid(di, i, j))), n = all.filter(x => done[x]).length;
+    const rows = day.items.map((it, i) => {
+      const t = it.tasks.map((_, j) => done[tid(di, i, j)]), k = t.filter(Boolean).length, fin = t.length ? k === t.length : false;
+      let sub = t.length ? `${k}/${t.length}` : "";
+      if (it.probs) { const ps = probsOf(it.probs), ok = ps.filter(p => A.probResult(p) === "ok").length; sub = `문제 ${ok}/${ps.length}`; }
+      return `<button type="button" class="srow${i === cur ? " cur" : ""}${fin ? " fin" : ""}" data-jump="slot-${di}-${i}"${it.ch ? ` style="--accent:var(--c${it.ch})"` : ""}><span class="stm">${it.tm.split("–")[0]}</span><span class="sh">${fin ? "✓ " : ""}${it.h}</span><span class="ssub">${sub}</span></button>`;
+    }).join("");
+    const pb = CH.map(c => { const ps = probsOf(c), ok = ps.filter(p => A.probResult(p) === "ok").length;
+      return `<div class="sp"><span>${c}</span><span class="progress"><i style="width:${ok / ps.length * 100}%;background:var(--c${c})"></i></span><span>${ok}/${ps.length}</span></div>`; }).join("");
+    return `<div class="card"><h4>${+day.d.slice(5, 7)}/${+day.d.slice(8)} ${day.t} 진행 상황</h4>
+      <div class="sp big"><span class="progress"><i style="width:${all.length ? n / all.length * 100 : 0}%"></i></span><span>${n}/${all.length}</span></div>
+      <div class="srows">${rows}</div><h4 style="margin-top:12px">문제 맞힌 수 (PPT + 선생님)</h4>${pb}</div>`;
+  }
   function renderPlan() {
     const td = today(), days = Math.round((new Date(2026, 11, 18) - new Date(new Date().toDateString())) / 864e5);
     const dday = days > 0 ? `시험까지 ${days}일` : days === 0 ? "오늘 10:10 시험" : "시험이 끝났어요";
-    $("#planApp").innerHTML = `
+    const td0 = today();
+    $("#planApp").innerHTML = `<div class="plan-layout"><aside class="plan-side" id="planSide">${renderSide()}</aside><div class="plan-main">
       <div class="hero" style="padding-top:0"><h1>${dday}</h1><p>선생님이 개념 설명을 중요하게 보셔서, 개념 카드 80개를 네 번 나눠 외우는 계획이에요. 목표는 90점대, 세 단원의 막대를 모두 채우는 거예요.</p></div>
       <div class="scope-grid">${CH.map(c => `<div class="card scope-card c${c}"><h3><span>${c}</span> ${CHN[c]}</h3>
         ${progress(c).map(([l, n, t, g]) => `<button type="button" class="pbar" ${goAttr(g)}><span>${l}</span><span class="progress"><i style="width:${n / t * 100}%;background:var(--c${c})"></i></span><span>${n}/${t}</span></button>`).join("")}</div>`).join("")}</div>
@@ -274,19 +311,19 @@ window.initExam = function (A) {
       ${PLAN.map((day, di) => {
         const all = day.items.flatMap((it, i) => it.tasks.map((_, j) => tid(di, i, j))), n = all.filter(x => done[x]).length;
         return `<section class="day${day.d === td ? " now" : ""}"><header><h2>${+day.d.slice(5, 7)}/${+day.d.slice(8)} ${day.t}${day.d === td ? ' <span class="badge ap">오늘</span>' : ""}</h2><p>${day.s}</p><span class="muted" data-day="${di}">${n} / ${all.length}</span></header>
-          ${day.items.map((it, i) => `<div class="slot"${it.ch ? ` style="--accent:var(--c${it.ch})"` : ""}><div class="tm">${it.tm}</div><div><h3>${it.h}</h3><ul>${it.tasks.map(([l, g], j) => { const id = tid(di, i, j); return `<li><label><input type="checkbox" data-task="${id}"${done[id] ? " checked" : ""}><span>${l}</span></label>${g ? `<button type="button" class="btn go" ${goAttr(g)} aria-label="${esc(l)} 열기">열기</button>` : ""}</li>`; }).join("")}</ul></div></div>`).join("")}</section>`;
+          ${day.items.map((it, i) => `<div class="slot" id="slot-${di}-${i}"${it.ch ? ` style="--accent:var(--c${it.ch})"` : ""}><div class="tm">${it.tm}</div><div><h3>${it.h}</h3>${it.probs ? probList(it.probs, openLists.has(it.probs) || (day.d === td0 && nowSlot(day) === i)) : ""}<ul>${it.tasks.map(([l, g], j) => { const id = tid(di, i, j); return `<li><label><input type="checkbox" data-task="${id}"${done[id] ? " checked" : ""}><span>${l}</span></label>${g ? `<button type="button" class="btn go" ${goAttr(g)} aria-label="${esc(l)} 열기">열기</button>` : ""}</li>`; }).join("")}</ul></div></div>`).join("")}</section>`;
       }).join("")}
       <div class="callout tip"><span class="ttl">그림·서술 답안에서 점수를 지키는 법</span><ul>
         <li>그래프에는 축 이름부터 쓰고, 곡선마다 물질 이름을 붙이기</li>
         <li>정의를 먼저 한 문장으로 쓰고, 그다음에 이유를 because로 잇기</li>
         <li>평형 이동은 “Q가 어떻게 변했나 → K와 비교 → 방향 → K는 그대로인가” 순서로 쓰기</li>
-        <li>계산은 식, 대입, 단위가 있는 답까지 남기기</li></ul></div>`;
+        <li>계산은 식, 대입, 단위가 있는 답까지 남기기</li></ul></div></div></div>`;
   }
   function go(g) {
     const [to, ch, x, y, z] = g;
     if (to === "study") location.hash = "#" + (typeof ch === "number" ? "ch" + ch : ch);
     else if (to === "mem") A.openMem({ ch: String(ch), mode: x, status: y || "all", set: z });
-    else if (to === "prac") A.openPrac({ mode: "bank", ch: String(ch), lv: x, q: y || "", src: z });
+    else if (to === "prac") A.openPrac({ mode: "bank", ch: String(ch), lv: x, q: y || "", src: z, id: g[5] });
     else if (to === "wrong") A.openPrac({ mode: "wrong", ch: "all", lv: "all", q: "" });
     else {
       if (to === "mock") W.view = "mock"; else { W.view = "list"; W.ch = String(ch); W.kind = "all"; W.st = x || "all"; }
@@ -295,13 +332,19 @@ window.initExam = function (A) {
   }
   function initPlan() {
     const root = $("#planApp");
-    root.addEventListener("click", ev => { const b = ev.target.closest("[data-go]"); if (b) go(JSON.parse(b.dataset.go)); });
+    root.addEventListener("click", ev => {
+      const j = ev.target.closest("[data-jump]");
+      if (j) { const el = document.getElementById(j.dataset.jump); if (el) { el.scrollIntoView({ behavior: "smooth", block: "start" }); const d = el.querySelector("details.plist"); if (d) d.open = true; } return; }
+      const b = ev.target.closest("[data-go]"); if (b) go(JSON.parse(b.dataset.go));
+    });
+    root.addEventListener("toggle", ev => { const d = ev.target; if (d.dataset && d.dataset.pl) { if (d.open) openLists.add(+d.dataset.pl); else openLists.delete(+d.dataset.pl); } }, true);
     root.addEventListener("change", ev => {
       const id = ev.target.dataset.task; if (!id) return;
       if (ev.target.checked) done[id] = true; else delete done[id];
       store.set(PLAN_KEY, done);
       const bx = $$("[data-task]", ev.target.closest(".day"));
       $("[data-day]", ev.target.closest(".day")).textContent = `${bx.filter(b => b.checked).length} / ${bx.length}`;
+      $("#planSide").innerHTML = renderSide();
     });
   }
   return { initPlan, initWrite, showPlan: renderPlan, showWrite: renderWrite };

@@ -589,3 +589,41 @@ html:not([data-ko="on"]) :is(#memorizeApp, #writeApp, .callout.def) :is(.ko, .ko
 .callout.terms .def { display: block; font-size: 1.02em; margin-top: 2px; }
 .callout.terms .more { display: block; color: var(--muted); font-size: .9em; margin-top: 2px; }
 .callout.terms li > .ko { display: block; }
+
+/* 계획 탭: 왼쪽 진행 상황 + 문제 목록 */
+.plan-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 22px; align-items: start; }
+.plan-side { position: sticky; top: 150px; max-height: calc(100vh - 170px); overflow-y: auto; }
+.plan-side .card { padding: 14px; }
+.plan-side h4 { margin: 0 0 8px; font-size: .9rem; }
+.plan-side .sp { display: grid; grid-template-columns: 22px 1fr auto; gap: 6px; align-items: center; font-size: .8rem; margin: 4px 0; }
+.plan-side .sp.big { grid-template-columns: 1fr auto; font-weight: 700; margin-bottom: 10px; }
+.plan-side .sp .progress i { background: var(--c14); }
+.srows { display: flex; flex-direction: column; gap: 2px; }
+.srow { display: grid; grid-template-columns: 42px 1fr; grid-template-rows: auto auto; text-align: left; background: none; border: 0; border-left: 3px solid var(--accent, var(--line)); border-radius: 0 6px 6px 0; padding: 5px 8px; cursor: pointer; color: var(--text); font: inherit; }
+.srow:hover { background: var(--surface-2); }
+.srow .stm { grid-row: 1 / 3; font-size: .74rem; color: var(--muted); padding-top: 1px; }
+.srow .sh { font-size: .84rem; font-weight: 600; line-height: 1.3; }
+.srow .ssub { font-size: .72rem; color: var(--muted); }
+.srow.cur { background: color-mix(in srgb, #f5c518 24%, var(--surface)); }
+.srow.cur .sh::after { content: " ← 지금"; color: var(--red); font-size: .72rem; }
+.srow.fin .sh { color: var(--muted); }
+details.plist { margin: 6px 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+details.plist > summary { cursor: pointer; padding: 9px 12px; font-size: .88rem; font-weight: 600; background: var(--surface-2); border-radius: 10px; }
+details.plist[open] > summary { border-radius: 10px 10px 0 0; }
+details.plist summary .ok { color: var(--c14); } details.plist summary .bad { color: var(--red); }
+details.plist ol { list-style: none; margin: 0; padding: 4px 6px; }
+details.plist li { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center; padding: 6px 6px; border-bottom: 1px solid var(--line); }
+details.plist li:last-child { border-bottom: 0; }
+details.plist li .st { font-weight: 700; color: var(--muted); text-align: center; }
+details.plist li.ok .st { color: var(--c14); } details.plist li.bad .st { color: var(--red); }
+details.plist li.ok .nm { opacity: .6; }
+details.plist li .nm { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; font-size: .88rem; }
+details.plist li .nm .muted { font-size: .78rem; width: 100%; }
+details.plist .badge.hw { background: color-mix(in srgb, #f5c518 30%, var(--surface)); color: var(--text); font-size: .7rem; padding: 1px 6px; border-radius: 5px; font-weight: 600; }
+.pin-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 12px; margin-bottom: 12px; border-radius: 10px; background: color-mix(in srgb, #f5c518 24%, var(--surface)); font-size: .88rem; font-weight: 600; }
+.pin-bar span { flex: 1 1 auto; }
+@media (max-width: 900px) {
+  .plan-layout { grid-template-columns: 1fr; }
+  .plan-side { position: static; max-height: none; }
+}
+.plan-main .slot { scroll-margin-top: 140px; }

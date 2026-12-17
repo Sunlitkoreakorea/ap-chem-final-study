@@ -557,11 +557,11 @@
     root.addEventListener("click", pracClick);
     root.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches(".numrow input")) { e.preventDefault(); const b = $('[data-act="check"]', e.target.closest(".numrow")); if (b) b.click(); } });
     root.addEventListener("input", e => {
-      if (e.target.id === "pNum") { prac.q = e.target.value; prac.page = 1; renderPracList(); }
+      if (e.target.id === "pNum") { prac.id = null; prac.q = e.target.value; prac.page = 1; renderPracList(); }
     });
     root.addEventListener("change", e => {
       if (e.target.id === "gSel") { prac.gen = e.target.value; prac.genProb = null; renderPractice(); }
-      if (e.target.id === "sSel") { prac.src = e.target.value; prac.page = 1; renderPractice(); }
+      if (e.target.id === "sSel") { prac.id = null; prac.src = e.target.value; prac.page = 1; renderPractice(); }
       if (e.target.id === "lvSel") { prac.lv = e.target.value; prac.page = 1; renderPractice(); }
       if (e.target.id === "stSel") { prac.state = e.target.value; prac.page = 1; renderPractice(); }
       if (e.target.id === "pShowOut") {
@@ -574,6 +574,7 @@
   }
 
   function bankList() {
+    if (prac.id) return PROBLEMS.filter(p => p.id === prac.id);
     const q = bankLike() ? normNum(prac.q) : "";
     let list = PROBLEMS.filter(p => (prac.showOut || !isOut(p)) && (prac.ch === "all" || p.ch === +prac.ch) &&
       (!bankLike() || prac.lv === "all" || (prac.lv === "1" ? p.level === 1 : p.level >= 2)) &&
@@ -613,7 +614,7 @@
 
   function renderPracList() {
     const list = $("#pList");
-    list.innerHTML = "";
+    list.innerHTML = prac.id ? `<div class="pin-bar"><span>계획에서 고른 문제 하나만 보는 중</span><button type="button" class="btn" data-p="unpin">문제 목록 전체 보기</button><button type="button" class="btn" onclick="location.hash='#plan'">계획으로 돌아가기</button></div>` : "";
     if (prac.mode === "gen") {
       if (!prac.genProb) prac.genProb = makeGen();
       if (!prac.genProb) { list.innerHTML = `<div class="empty">이 단원에는 생성할 유형이 없어요.</div>`; }
@@ -669,6 +670,7 @@
     const t = e.target.closest("[data-p]");
     if (t) {
       const a = t.dataset.p;
+      if (a === "unpin") { prac.id = null; prac.q = ""; renderPractice(); return; }
       if (a === "mode") { prac.mode = t.dataset.v; store.set("apchem.prac.mode", prac.mode); prac.page = 1; prac.genProb = null; renderPractice(); }
       else if (a === "ch") { prac.ch = t.dataset.v; prac.page = 1; prac.genProb = null; if (prac.gen !== "all" && !GENERATORS.some(g => g.key === prac.gen && genOK(g) && (prac.ch === "all" || g.ch === +prac.ch))) prac.gen = "all"; renderPractice(); }
       else if (a === "try") {
@@ -866,7 +868,7 @@
       location.hash = "#memorize";
     },
     openPrac(o) {
-      Object.assign(prac, { mode: o.mode, ch: o.ch, lv: o.lv, q: o.q, src: o.src || "pdf", state: "all", page: 1, genProb: null });
+      Object.assign(prac, { id: o.id || null, mode: o.mode, ch: o.ch, lv: o.lv, q: o.q, src: o.src || "pdf", state: "all", page: 1, genProb: null });
       if (inited.practice) renderPractice();
       location.hash = "#practice";
     }
