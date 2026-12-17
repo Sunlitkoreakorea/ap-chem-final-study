@@ -561,7 +561,7 @@ code { font-family: var(--mono); background: var(--surface-2); padding: 1px 6px;
 .pred li .btn.go { float: right; margin-top: 4px; }
 
 /* ---------- 한국어 해설 (기본은 숨김) ---------- */
-html:not([data-ko="on"]) :is(#memorizeApp, #writeApp, .callout.def) :is(.ko, .kohelp) { display: none !important; }
+html:not([data-ko="on"]) :is(#memorizeApp, #writeApp, #practiceApp, .callout.def) :is(.ko, .kohelp) { display: none !important; }
 .ko-btn { font-size: .8rem; padding: 4px 10px; white-space: nowrap; }
 .ko-btn[aria-pressed="true"] { background: var(--accent-soft, #e8f0ff); }
 
@@ -641,3 +641,4 @@ details.plist .badge.hw { background: color-mix(in srgb, #f5c518 30%, var(--surf
 .spi.ok .nm { color: var(--muted); }
 .spi .star { color: #d19b00; }
 .spi .pgn { color: var(--muted); font-size: .72rem; }
+#practiceApp .ko { color: var(--muted); font-size: .9rem; } #practiceApp div.ko { margin-top: 6px; }
