@@ -250,7 +250,8 @@ window.initExam = function (A) {
     ] }
   ];
   const tid = (d, i, j) => `${d}-${i}-${j}`;
-  const today = () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; };
+  // 새벽 6시 전까지는 전날 계획으로 본다 (밤샘 공부)
+  const today = () => { const n = new Date(Date.now() - 6 * 3600e3); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; };
 
   function progress(ch) {
     const c = CONCEPTS.filter(x => x.ch === ch && !isOut(x) && !x.dc), e = ESSAYS.filter(x => x.ch === ch), p = PROBLEMS.filter(x => x.ch === ch && x.pg && !isOut(x));
@@ -346,13 +347,13 @@ window.initExam = function (A) {
     });
   }
   // 모든 탭에서 보이는 왼쪽 진행 상황 패널
-  const SIDE_KEY = "apchem.side.open";
+  const SIDE_KEY = "apchem.side.v2";
   function refreshSide() { const el = $("#gSide"); if (el) el.innerHTML = renderSide(); }
   function setSide(open) { document.body.classList.toggle("gs-open", open); store.set(SIDE_KEY, open); if (open) refreshSide(); }
   function jump(id) {
     const doIt = () => { const el = document.getElementById(id); if (!el) return; const d = el.querySelector("details.plist"); if (d) { d.open = true; openLists.add(+d.dataset.pl); } el.scrollIntoView({ behavior: "smooth", block: "start" }); };
     if (location.hash !== "#plan") { location.hash = "#plan"; setTimeout(doIt, 80); } else doIt();
-    if (window.innerWidth < 1100) setSide(false);
+    if (window.innerWidth < 760) setSide(false);
   }
   function initSide() {
     document.body.insertAdjacentHTML("beforeend", `<aside class="g-side" id="gSide" aria-label="오늘 진행 상황"></aside><button type="button" class="gs-open-btn" data-gs="open">진행 상황 ⟩</button>`);
@@ -363,7 +364,7 @@ window.initExam = function (A) {
     });
     document.addEventListener("change", () => { clearTimeout(initSide.t); initSide.t = setTimeout(refreshSide, 400); });
     setInterval(refreshSide, 60000);                                           // ‘지금’ 칸 갱신
-    setSide(store.get(SIDE_KEY, window.innerWidth >= 1100));
+    setSide(store.get(SIDE_KEY, window.innerWidth >= 760));
   }
   return { initPlan, initWrite, initSide, refreshSide, showPlan: renderPlan, showWrite: renderWrite };
 };
