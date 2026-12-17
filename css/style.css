@@ -584,3 +584,8 @@ html:not([data-ko="on"]) :is(#memorizeApp, #writeApp, .callout.def) :is(.ko, .ko
 .callout.terms .tag.cls { border: 1px solid #e0b000; color: var(--text); }
 .callout.terms .tag.book { border: 1px dashed var(--muted); color: var(--muted); }
 .callout.terms .tag.out { border: 1px solid var(--muted); color: var(--muted); text-decoration: line-through; }
+
+.callout.terms li { margin: 10px 0; }
+.callout.terms .def { display: block; font-size: 1.02em; margin-top: 2px; }
+.callout.terms .more { display: block; color: var(--muted); font-size: .9em; margin-top: 2px; }
+.callout.terms li > .ko { display: block; }

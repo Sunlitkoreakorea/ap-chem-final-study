@@ -36,7 +36,7 @@ window.CONCEPTS = [
 
   { id: "k06", ch: 13, topic: "13.2 Rate law",
     q: "Define rate law.", qk: "속도 법칙(rate law)이란?",
-    a: "A [[rate law]] expresses the reaction rate in terms of the [[rate constant]] and the [[concentrations]] of the reactants raised to some [[powers|exponents]], e.g. rate = k[A]^x[B]^y. The exponents are determined [[experimentally|by experiment]].",
+    a: "The [[rate law]] expresses the relationship of the [[rate]] of a reaction to the [[rate constant]] and the [[concentrations]] of the reactants raised to some [[powers|exponents]], e.g. rate = k[A]^x[B]^y. The exponents are determined [[experimentally|by experiment]].",
     ko: "속도를 rate constant 와 반응물 농도의 거듭제곱으로 나타낸 식. 지수는 실험으로 결정." },
 
   { id: "k07", ch: 13, topic: "13.2 Rate law",
@@ -91,7 +91,7 @@ window.CONCEPTS = [
 
   { id: "k17", ch: 13, topic: "13.3 Half-life",
     q: "Define half-life.", qk: "반감기의 정의",
-    a: "The [[half-life]] (t1/2) is the [[time]] required for the [[concentration]] of a reactant to decrease to [[half|one-half|50%|1/2]] of its [[initial|original|starting]] value.",
+    a: "The [[half-life]] (t1/2) is the [[time]] required for the [[concentration]] of a reactant to decrease to [[half|one-half|50%|1/2]] of its [[initial|original|starting]] concentration.",
     ko: "반응물 농도가 처음의 절반이 되는 데 걸리는 시간." },
 
   { id: "k18", ch: 13, out: "1차 반응", topic: "13.3 Half-life",
@@ -116,7 +116,7 @@ window.CONCEPTS = [
 
   { id: "k22", ch: 13, topic: "13.4 Arrhenius",
     q: "Define activation energy.", qk: "활성화 에너지의 정의",
-    a: "The [[activation energy]] (Ea) is the [[minimum|minimal|least]] [[energy]] that reactants must acquire, i.e. the energy [[barrier]], to reach the [[activated complex|transition state]] and be converted into products.",
+    a: "The [[activation energy]] (Ea) is the [[minimum|minimal|least]] amount of [[energy]] required to [[initiate|start]] a chemical reaction: the energy [[barrier]] the reactants must overcome to reach the [[activated complex|transition state]].",
     ko: "반응물이 생성물로 가기 위해 넘어야 하는 최소 에너지 장벽(활성화 복합체까지의 에너지)." },
 
   { id: "k23", ch: 13, topic: "13.4 Arrhenius",
@@ -192,7 +192,7 @@ window.CONCEPTS = [
   /* ===================== 14 Chemical Equilibrium ===================== */
   { id: "e01", ch: 14, topic: "14.1 Equilibrium",
     q: "Define chemical equilibrium.", qk: "화학 평형의 정의",
-    a: "[[Chemical equilibrium]] is the state in which the rates of the [[forward]] and [[reverse]] reactions are [[equal]] and the [[concentrations]] of reactants and products remain [[constant]].",
+    a: "[[Chemical equilibrium]] is achieved when the rates of the [[forward]] and [[reverse]] reactions are [[equal]] and the [[concentrations]] of reactants and products remain [[constant]].",
     ko: "정반응과 역반응의 속도가 같고, 반응물·생성물의 농도가 일정하게 유지되는 상태." },
 
   { id: "e02", ch: 14, topic: "14.1 Equilibrium",
@@ -398,7 +398,7 @@ window.CONCEPTS = [
 
   { id: "a12", ch: 15, topic: "15.4 Strength",
     q: "What is a strong acid? Give examples.", qk: "강산의 정의와 예",
-    a: "A [[strong acid]] is a strong [[electrolyte]] that is assumed to [[ionize completely|completely ionize|dissociate completely]] in water, e.g. [[HCl]], [[HNO3]], [[HClO4]] and H2SO4 (first ionization).",
+    a: "A [[strong acid]] is a strong [[electrolyte]] that, for practical purposes, is assumed to [[ionize completely|completely ionize|dissociate completely]] in water, e.g. [[HCl]], [[HNO3]], [[HClO4]] and H2SO4 (first ionization).",
     ko: "물에서 완전 이온화하는 강전해질: HCl, HNO₃, HClO₄, H₂SO₄(1단계), HBr, HI." },
 
   { id: "a13", ch: 15, topic: "15.4 Strength",
